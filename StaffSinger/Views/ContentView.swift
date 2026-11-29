@@ -570,12 +570,14 @@ struct ContentView: View {
             } label: {
                 Image(systemName: audio.isPlaying ? "stop.fill" : "play.fill")
                     .font(.title3)
+                    .dynamicTypeSize(...Self.circleIconMaxType)
                     .frame(width: 48, height: 48)
                     .background(audio.isPlaying ? Color.red : Self.playGreen)
                     .foregroundColor(.white)
                     .clipShape(Circle())
                     .shadow(color: .black.opacity(0.2), radius: 3, y: 1)
             }
+            .accessibilityShowsLargeContentViewer()
             .accessibilityLabel(audio.isPlaying ? Text("정지") : Text("재생"))
 
             // 설정은 맨 오른쪽, 늘 같은 자리에 있다. 초견 Pro(인앱 결제)와 구매 복원이 여기 있어
@@ -631,6 +633,7 @@ struct ContentView: View {
             ZStack {
                 Image(systemName: "metronome")
                     .font(.title3)
+                    .dynamicTypeSize(...Self.circleIconMaxType)
                     .foregroundColor(on ? .accentColor : Color.secondary.opacity(0.7))
                 if !on {
                     // Knockout gap + slash line, drawn corner-to-corner.
@@ -648,6 +651,7 @@ struct ContentView: View {
             .background(.ultraThinMaterial, in: Circle())
             .overlay(Circle().stroke(.black.opacity(0.05), lineWidth: 1))
         }
+        .accessibilityShowsLargeContentViewer()
         .accessibilityLabel(on ? String(localized: "메트로놈 끄기") : String(localized: "메트로놈 켜기"))
     }
 
@@ -656,12 +660,18 @@ struct ContentView: View {
         Button(action: action) {
             Image(systemName: systemImage)
                 .font(.title3)
+                .dynamicTypeSize(...Self.circleIconMaxType)
                 .foregroundColor(tint)
                 .frame(width: 48, height: 48)
                 .background(.ultraThinMaterial, in: Circle())
                 .overlay(Circle().stroke(.black.opacity(0.05), lineWidth: 1))
         }
+        .accessibilityShowsLargeContentViewer()
     }
+
+    /// 위쪽 동그란 단추는 한 줄에 일곱 개까지 선다. 아이콘이 48pt 동그라미 밖으로 커지지 않게
+    /// 이 크기에서 멈추고, 더 큰 글자를 쓰는 사람은 길게 눌러 큰 보기로 본다.
+    private static let circleIconMaxType = DynamicTypeSize.xxxLarge
 
     // MARK: - Live position read-out (shown while placing / moving a note)
 
