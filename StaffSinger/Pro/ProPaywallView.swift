@@ -80,9 +80,6 @@ struct ProPaywallView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("초견 Pro")
-                .font(.largeTitle.bold())
-                .accessibilityAddTraits(.isHeader)
             Text("말하면 받아 적고, 사진을 찍으면 채워 줍니다. 연 구독이나 평생 중에 고르세요.")
                 .font(.body)
                 .foregroundStyle(.secondary)
@@ -361,8 +358,6 @@ struct ProSettingsSection: View {
                 Label("구매 복원", systemImage: "arrow.clockwise")
             }
             .disabled(pro.isWorking)
-        } header: {
-            Text("초견 Pro")
         } footer: {
             if let restoreMessage { Text(restoreMessage) }
         }

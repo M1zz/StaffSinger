@@ -466,7 +466,6 @@ struct ContentView: View {
         vm.importNotes(notes)
         pro.recordUse(.dictation)
         StaffSingerTipMoments.recordDictated(notes.count)
-        omrMessage = String(localized: "\(notes.count)개 음표를 받아썼습니다.\n음높이나 길이가 다르면 음표를 끌어서 고쳐 주세요.", locale: .app)
     }
 
     /// Pro 기능을 연다. 무료 체험 세 번을 다 썼으면 그 기능의 페이월을 띄운다.
@@ -482,12 +481,6 @@ struct ContentView: View {
         }
     }
 
-    /// " · ♯2"-style suffix for the header, empty in C major.
-    private var keySuffix: String {
-        let s = KeySignature(count: vm.score.keySignature).shortLabel
-        return s.isEmpty ? "" : " · \(s)"
-    }
-
     private var topBar: some View {
         HStack(alignment: .center, spacing: 10) {
             if showControls {
@@ -495,8 +488,7 @@ struct ContentView: View {
                     Text(vm.score.title)
                         .font(.headline).lineLimit(1)
                         .accessibilityAddTraits(.isHeader)
-                    Text("\(Int(vm.score.tempo)) BPM · \(vm.score.beatsPerMeasure)/\(vm.score.beatUnit)"
-                         + keySuffix)
+                    Text("\(Int(vm.score.tempo)) BPM")
                         .font(.caption).foregroundColor(.secondary)
                 }
                 .transition(.opacity)
