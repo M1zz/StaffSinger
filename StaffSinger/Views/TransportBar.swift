@@ -140,6 +140,20 @@ struct SettingsForm: View {
 
     private let signatures: [(Int, Int)] = [(4,4),(3,4),(2,4),(6,8),(2,2),(3,8)]
     @State private var showRoadmap = false
+    @Environment(\.openURL) private var openURL
+
+    /// 이 악보의 빠르기 · 박자로 낫마템포(메트로놈 앱)를 연다. 없으면 App Store 로.
+    /// 초견의 박은 4분음표라 그대로 넘기고, 한 마디가 4분음표로 딱 떨어질 때만 박자도 넘긴다.
+    private func practiceInNotMyTempo() {
+        var link = "com.leeo.handsfreemetronome://handoff/tempo?bpm=\(Int(vm.score.tempo))"
+        let beats = vm.score.quarterBeatsPerMeasure
+        if beats == beats.rounded() { link += "&beats=\(Int(beats))" }
+        guard let url = URL(string: link),
+              let store = URL(string: "https://apps.apple.com/app/id6781537149") else { return }
+        openURL(url) { opened in
+            if !opened { openURL(store) }
+        }
+    }
 
     var body: some View {
             Form {
@@ -199,6 +213,9 @@ struct SettingsForm: View {
                 Section("재생 도우미") {
                     Toggle("메트로놈 (박자 클릭)", isOn: $audio.metronomeEnabled)
                     Toggle("카운트인 (시작 전 한 마디)", isOn: $audio.countInEnabled)
+                    Button("낫마템포에서 이 빠르기로 연습", systemImage: "arrow.up.forward.app") {
+                        practiceInNotMyTempo()
+                    }
                 }
 
                 Section("악보 제목") {
