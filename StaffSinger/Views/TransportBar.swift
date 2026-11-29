@@ -173,7 +173,7 @@ struct SettingsForm: View {
                     .pickerStyle(.segmented)
                 }
 
-                Section("음자리표 (Clef)") {
+                Section("음자리표") {
                     Picker("음자리표", selection: Binding(
                         get: { vm.score.clef },
                         set: { vm.setClef($0) })) {
@@ -184,7 +184,7 @@ struct SettingsForm: View {
                     .pickerStyle(.segmented)
                 }
 
-                Section("조표 (Key)") {
+                Section {
                     Picker("조표", selection: Binding(
                         get: { vm.score.keySignature },
                         set: { vm.setKeySignature($0) })) {

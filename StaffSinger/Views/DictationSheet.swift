@@ -109,8 +109,6 @@ struct DictationSheet: View {
                     .accessibilityHidden(true)
                 Text("\(count)개 음표를 받아썼습니다")
                     .font(.headline)
-                Text("아래에서 확인하고 \"악보에 넣기\"를 누르세요")
-                    .font(.caption).foregroundColor(.secondary)
             }
             .frame(height: 110)
 
