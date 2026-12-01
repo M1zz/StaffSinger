@@ -16,7 +16,7 @@ https://m1zz.github.io/StaffSinger/
 
 ### 이름
 
-초견
+초견 - 시창 청음 · 계이름 연습
 
 ### 부제
 
@@ -24,7 +24,7 @@ https://m1zz.github.io/StaffSinger/
 
 ### 키워드
 
-계이름공부,음대입시,계명창,음이름,오선보,성가대,악보만들기,시창청음,솔페지오,시창,계이름,절대음감,음정연습,음정,시창연습,청음연습,악보
+계이름공부,음대입시,계명창,음이름,오선보,성가대,악보만들기,솔페지오,절대음감,음정,악보,솔페주,음악이론,화성학,메트로놈,받아쓰기,도레미,음감,상대음감,합창,박자,리듬,화음,기보
 
 ### 프로모션 텍스트
 
@@ -81,7 +81,7 @@ Hear the notes you write
 
 ### 키워드
 
-choral,melody,compose,score writer,sight singing,composer,playback,staff paper,music writing,choir
+choral,melody,compose,score writer,singing,composer,playback,staff paper,music writing,choir,solfa
 
 ### 프로모션 텍스트
 
@@ -252,7 +252,7 @@ StaffSinger：視奏聽音
 
 ### 키워드
 
-視唱練耳,樂理,五線譜,識譜,作曲,聽寫,合唱,鋼琴,和弦,節拍器,音樂學習,唱名,試唱,音樂教學,術科考試,聲樂,練耳,音階,樂譜,音樂,和聲,音樂班,詩班,鋼琴課,樂器課,考級,視譜
+視唱練耳,樂理,五線譜,識譜,作曲,聽寫,合唱,鋼琴,和弦,節拍器,音樂學習,唱名,試唱,音樂教學,術科考試,聲樂,練耳,音階,樂譜,音樂,和聲,音樂班,詩班,鋼琴課,樂器課,考級,視譜,節奏
 
 ### 프로모션 텍스트
 
@@ -309,7 +309,7 @@ StaffSinger：初見の譜面を聴く
 
 ### 키워드
 
-視唱,音大受験,階名,聖歌隊,合唱練習,楽譜 読み方,楽譜再生,楽譜作成アプリ,楽譜アプリ,作曲アプリ,音取り,合唱,音楽理論,楽典,聴音,ドレミ,和音,ディクテーション,耳コピ,ソルフェージュ,音感
+視唱,音大受験,階名,聖歌隊,合唱練習,楽譜 読み方,楽譜作成アプリ,楽譜アプリ,作曲アプリ,音取り,合唱,音楽理論,楽典,聴音,ドレミ,和音,ディクテーション,耳コピ,ソルフェージュ,音感,譜読み
 
 ### 프로모션 텍스트
 
@@ -651,7 +651,7 @@ Ouça as notas que você escreve
 
 ### 키워드
 
-solfejo,teoria musical,pauta,partitura,coral,piano,acorde,metrônomo,ditado,aula,canto,percepção
+solfejo,teoria,pauta,partitura,coral,piano,acorde,metrônomo,ditado,aula,canto,percepção,ritmo,ouvido
 
 ### 프로모션 텍스트
 
@@ -708,7 +708,7 @@ StaffSinger: ฟังโน้ตทันที
 
 ### 키워드
 
-โซลเฟจ,ทฤษฎีดนตรี,โน้ตเพลง,บรรทัดห้าเส้น,เปียโน,คอร์ด,เมโทรนอม,ฝึกหู,คอรัส,ร้องเพลง,เรียนดนตรี
+โซลเฟจ,ทฤษฎีดนตรี,โน้ตเพลง,บรรทัดห้าเส้น,เปียโน,คอร์ด,เมโทรนอม,ฝึกหู,คอรัส,ร้องเพลง,เรียนดนตรี,เพลง
 
 ### 프로모션 텍스트
 
@@ -1050,7 +1050,7 @@ Dengar not yang kamu tulis
 
 ### 키워드
 
-solfeggio,teori musik,paranada,partitur,paduan suara,piano,akord,dikte,les musik,vokal,latihan
+solfeggio,teori musik,paranada,partitur,paduan suara,piano,akord,dikte,les musik,vokal,latihan,nada
 
 ### 프로모션 텍스트
 
@@ -1164,7 +1164,7 @@ Hoor de noten die je schrijft
 
 ### 키워드
 
-solfège,muziektheorie,notenbalk,partituur,koor,piano,akkoord,metronoom,dictaat,les,zang,gehoor
+solfège,muziektheorie,notenbalk,partituur,koor,piano,akkoord,metronoom,dictaat,les,zang,gehoor,ritme
 
 ### 프로모션 텍스트
 
@@ -1278,7 +1278,7 @@ Hör noterna du skriver
 
 ### 키워드
 
-solfège,musikteori,notsystem,partitur,kör,piano,ackord,metronom,diktamen,lektioner,sång,gehör
+solfège,musikteori,notsystem,partitur,kör,piano,ackord,metronom,diktamen,lektioner,sång,gehör,rytm
 
 ### 프로모션 텍스트
 
@@ -1335,7 +1335,7 @@ Yazdığın notaları hemen dinle
 
 ### 키워드
 
-solfej,müzik teorisi,porte,partisyon,koro,piyano,akor,metronom,dikte,ders,şarkı,kulak eğitimi
+solfej,müzik teorisi,porte,partisyon,koro,piyano,akor,metronom,dikte,ders,şarkı,kulak eğitimi,ritim
 
 ### 프로모션 텍스트
 
