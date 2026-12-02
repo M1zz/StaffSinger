@@ -43,6 +43,7 @@
 		F10000000000000000000006 /* DictationSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000005 /* DictationSheet.swift */; };
 		F1000000000000000000A002 /* PitchListener.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000A001 /* PitchListener.swift */; };
 		F1000000000000000000A004 /* HumButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000A003 /* HumButton.swift */; };
+		F1000000000000000000B002 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000B001 /* OnboardingView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -93,6 +94,7 @@
 		F10000000000000000000005 /* DictationSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictationSheet.swift; sourceTree = "<group>"; };
 		F1000000000000000000A001 /* PitchListener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PitchListener.swift; sourceTree = "<group>"; };
 		F1000000000000000000A003 /* HumButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HumButton.swift; sourceTree = "<group>"; };
+		F1000000000000000000B001 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		F4BD3C11EA23DE68FC7F83E6 /* StaffSingerSpec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StaffSingerSpec.swift; sourceTree = "<group>"; };
 		FB6A293304F651719B204711 /* ProPaywallView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ProPaywallView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -218,6 +220,7 @@
 				808BF62CF65F4AAB80582C9D /* EditorToolbar.swift */,
 				AA11BB22CC33DD44EE55F002 /* PianoKeyboard.swift */,
 				F1000000000000000000A003 /* HumButton.swift */,
+				F1000000000000000000B001 /* OnboardingView.swift */,
 				F10000000000000000000005 /* DictationSheet.swift */,
 				252173120F724CAEA34F22A7 /* TransportBar.swift */,
 				B1B2C3D4E5F60003B1B2C3D4 /* ReferenceFeature.swift */,
@@ -364,6 +367,7 @@
 				014ED030B67F40BFA77E987C /* EditorToolbar.swift in Sources */,
 				AA11BB22CC33DD44EE55F001 /* PianoKeyboard.swift in Sources */,
 				F1000000000000000000A004 /* HumButton.swift in Sources */,
+				F1000000000000000000B002 /* OnboardingView.swift in Sources */,
 				561A9A9C233448E19B4A010A /* TransportBar.swift in Sources */,
 				79CCAF8A605B449B988677C0 /* MusicModels.swift in Sources */,
 				0089AF8962C24533A58CB0B3 /* ScoreViewModel.swift in Sources */,

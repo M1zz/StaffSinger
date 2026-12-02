@@ -35,9 +35,9 @@ struct ContentView: View {
     @State private var showLibrary = false
     @State private var cropItem: PickedImage? = nil
     @State private var omrMessage: String? = nil
-    /// First launch: ask once which clef they read, so a cellist starts in bass clef.
-    @State private var askClef = ScoreViewModel.savedClef == nil
-        && UserDefaults.standard.string(forKey: "screenshotScene") == nil
+    /// 첫 실행 안내 (→ OnboardingView). 주로 보는 음자리표도 거기서 묻는다.
+    @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
+    @State private var showOnboarding = false
 
     // Voice dictation ("read the score out loud"). Owns the mic + recognizer.
     @StateObject private var dictation: SolfegeDictation
@@ -96,13 +96,12 @@ struct ContentView: View {
         } message: {
             Text(omrMessage ?? "")
         }
-        .alert("주로 어떤 악보를 보세요?", isPresented: $askClef) {
-            ForEach(Clef.allCases) { c in
-                Button(c.displayName) { vm.setClef(c) }
+        .fullScreenCover(isPresented: $showOnboarding) {
+            OnboardingView(vm: vm, audio: audio, hum: hum) { completed in
+                finishOnboarding(completed: completed)
             }
-        } message: {
-            Text("새 악보가 그 음자리표로 열려요. 악보의 음자리표를 누르면 언제든 바꿀 수 있어요.")
         }
+        .onAppear(perform: decideOnboarding)
         .confirmationDialog("악보 사진", isPresented: $showSourceDialog,
                             titleVisibility: .visible) {
             if UIImagePickerController.isSourceTypeAvailable(.camera) {
@@ -142,6 +141,14 @@ struct ContentView: View {
         }
         .onChange(of: router.request, initial: true) { _, request in
             guard let request else { return }
+            // Siri 로 바로 들어온 사람은 안내를 닫고 부탁한 일부터 한다.
+            if showOnboarding {
+                hasSeenOnboarding = true
+                showOnboarding = false
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { router.request = request }
+                router.request = nil
+                return
+            }
             router.request = nil
             switch request {
             case .scan: showApertureCamera = true
@@ -195,6 +202,30 @@ struct ContentView: View {
         #endif
         .background { hardwareShortcuts }
         .modifier(PencilDoubleTapToggle { vm.restMode.toggle() })
+    }
+
+    /// 새로 설치한 사람에게만 안내를 띄운다. 음자리표를 이미 고른 사람은 써 본 사람이다.
+    /// 스크린샷 · 시험 실행에서는 띄우지 않는다.
+    private func decideOnboarding() {
+        guard !hasSeenOnboarding else { return }
+        if ScoreViewModel.savedClef != nil {
+            hasSeenOnboarding = true
+            return
+        }
+        let defaults = UserDefaults.standard
+        guard defaults.string(forKey: "screenshotScene") == nil,
+              ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil,
+              router.request == nil
+        else { return }
+        showOnboarding = true
+    }
+
+    private func finishOnboarding(completed: Bool) {
+        showOnboarding = false
+        guard !hasSeenOnboarding else { return }
+        hasSeenOnboarding = true
+        LeeoAnalyticsCenter.track(.custom(
+            name: completed ? "onboarding_completed" : "onboarding_skipped", parameters: [:]))
     }
 
     /// iPad 키보드: 스페이스로 재생 · 정지, ⌘Z 로 되돌리기. 보이지 않는 단추에 단축키만 건다.
