@@ -207,6 +207,13 @@ struct ContentView: View {
     /// 새로 설치한 사람에게만 안내를 띄운다. 음자리표를 이미 고른 사람은 써 본 사람이다.
     /// 스크린샷 · 시험 실행에서는 띄우지 않는다.
     private func decideOnboarding() {
+        #if DEBUG
+        // `-ForceOnboarding`: 쓰던 사람이어도 안내를 띄운다. 출시 빌드에는 없다.
+        if ProcessInfo.processInfo.arguments.contains("-ForceOnboarding") {
+            showOnboarding = true
+            return
+        }
+        #endif
         guard !hasSeenOnboarding else { return }
         if ScoreViewModel.savedClef != nil {
             hasSeenOnboarding = true
