@@ -58,15 +58,24 @@ final class MusicModelTests: XCTestCase {
     }
 
     func testDurationLabel() {
-        XCTAssertEqual(note(.quarter, at: 0).durationLabel, "4분음표")
-        XCTAssertEqual(note(.quarter, at: 0, dotted: true).durationLabel, "점4분음표")
+        // 이름은 기기 언어로 나온다 — 한국어 글자에 못박으면 영어 기기에서 깨진다("Quarter note").
+        let quarter = note(.quarter, at: 0).duration.displayName
+        XCTAssertEqual(note(.quarter, at: 0).durationLabel, quarter)
+        XCTAssertEqual(note(.quarter, at: 0, dotted: true).durationLabel, String(localized: "점\(quarter)", bundle: .main))
+        if Locale.preferredLanguages.first?.hasPrefix("ko") == true {
+            XCTAssertEqual(note(.quarter, at: 0).durationLabel, "4분음표")
+            XCTAssertEqual(note(.quarter, at: 0, dotted: true).durationLabel, "점4분음표")
+        }
     }
 
     func testTripletBeats() {
         // Three eighth-triplets fill one quarter beat (each = 1/3 beat).
         var n = note(.eighth, at: 0); n.triplet = true
         XCTAssertEqual(n.beats, 1.0 / 3.0, accuracy: 1e-9, "셋잇단 8분음표는 1/3박")
-        XCTAssertEqual(n.durationLabel, "셋잇단8분음표")
+        XCTAssertEqual(n.durationLabel, String(localized: "셋잇단\(n.duration.displayName)", bundle: .main))
+        if Locale.preferredLanguages.first?.hasPrefix("ko") == true {
+            XCTAssertEqual(n.durationLabel, "셋잇단8분음표")
+        }
 
         // Three quarter-triplets fill two beats (each = 2/3 beat).
         var q = note(.quarter, at: 0); q.triplet = true
