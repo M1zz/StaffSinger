@@ -21,6 +21,9 @@ struct OnboardingView: View {
     @State private var keyboardOctave = 4
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+    /// 가로로 누운 아이폰 (아이폰은 가로로만 쓴다)
+    private var isShort: Bool { verticalSizeClass == .compact }
 
     private let stepCount = 3
     private let notesToPlace = 3
@@ -65,58 +68,66 @@ struct OnboardingView: View {
     // MARK: - 1. 음자리표
 
     private var clefStep: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                title("주로 어떤 악보를 보세요?")
-                caption("새 악보가 그 음자리표로 열려요. 악보의 음자리표를 누르면 언제든 바꿀 수 있어요.")
-                VStack(spacing: 10) {
-                    ForEach(Clef.allCases) { c in
-                        Button {
-                            vm.setClef(c)
-                            keyboardOctave = c == .bass ? 2 : (c == .alto ? 3 : 4)
-                            go(to: 1)
-                        } label: {
-                            Text(c.displayName)
-                                .font(.headline)
-                                .frame(maxWidth: .infinity, minHeight: 52)
-                                .background(Color(.systemGray6), in: RoundedRectangle(cornerRadius: 14))
-                        }
-                        .buttonStyle(.plain)
-                    }
+        let text = VStack(alignment: .leading, spacing: 16) {
+            title("주로 어떤 악보를 보세요?")
+            caption("새 악보가 그 음자리표로 열려요. 악보의 음자리표를 누르면 언제든 바꿀 수 있어요.")
+        }
+        let choices = VStack(spacing: 10) {
+            ForEach(Clef.allCases) { c in
+                Button {
+                    vm.setClef(c)
+                    keyboardOctave = c == .bass ? 2 : (c == .alto ? 3 : 4)
+                    go(to: 1)
+                } label: {
+                    Text(c.displayName)
+                        .font(.headline)
+                        .frame(maxWidth: .infinity, minHeight: 52)
+                        .background(Color(.systemGray6), in: RoundedRectangle(cornerRadius: 14))
                 }
-                .padding(.top, 8)
+                .buttonStyle(.plain)
             }
-            .padding(24)
-            .frame(maxWidth: 560)
-            .frame(maxWidth: .infinity)
+        }
+        return Group {
+            if isShort {
+                // 가로로 누운 아이폰: 글은 왼쪽, 고를 것은 오른쪽
+                HStack(alignment: .top, spacing: 0) {
+                    ScrollView { text.padding(24).frame(maxWidth: .infinity, alignment: .leading) }
+                    ScrollView { choices.padding(24) }
+                }
+            } else {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 24) {
+                        text
+                        choices
+                    }
+                    .padding(24)
+                    .frame(maxWidth: 560)
+                    .frame(maxWidth: .infinity)
+                }
+            }
         }
     }
 
     // MARK: - 2. 음표 찍기
 
     private var placeStep: some View {
-        VStack(spacing: 0) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 12) {
-                    title("오선을 눌러 음표를 찍어 보세요")
-                    caption(voiceOver
-                            ? "건반을 누르면 그 음이 악보에 적히고 바로 소리가 나요. 세 개만 적어 볼까요?"
-                            : "누른 높이의 소리가 바로 나요. 손가락을 위아래로 옮기면 음도 따라 바뀌어요. 세 개만 찍어 볼까요?")
-                    Text(verbatim: "\(min(placed, notesToPlace)) / \(notesToPlace)")
-                        .font(.title3.monospacedDigit().weight(.semibold))
-                        .foregroundStyle(placed >= notesToPlace ? Color.accentColor : .secondary)
-                        .accessibilityHidden(true)
-                }
-                .padding(24)
-                .frame(maxWidth: 560, alignment: .leading)
-                .frame(maxWidth: .infinity)
-            }
+        layout {
+            title("오선을 눌러 음표를 찍어 보세요")
+            caption(voiceOver
+                    ? "건반을 누르면 그 음이 악보에 적히고 바로 소리가 나요. 세 개만 적어 볼까요?"
+                    : "누른 높이의 소리가 바로 나요. 손가락을 위아래로 옮기면 음도 따라 바뀌어요. 세 개만 찍어 볼까요?")
+            Text(verbatim: "\(min(placed, notesToPlace)) / \(notesToPlace)")
+                .font(.title3.monospacedDigit().weight(.semibold))
+                .foregroundStyle(placed >= notesToPlace ? Color.accentColor : .secondary)
+                .accessibilityHidden(true)
+        } stage: {
             staff
             if voiceOver {
                 PianoKeyboard(startOctave: $keyboardOctave) { p in
                     vm.addNote(pitch: p.isAccidental ? p : vm.keyed(p))
                 }
             }
+        } actions: {
             primaryButton("다음", enabled: placed >= notesToPlace) { go(to: 2) }
         }
     }
@@ -124,35 +135,66 @@ struct OnboardingView: View {
     // MARK: - 3. 들어 보기 · 시작
 
     private var listenStep: some View {
-        VStack(spacing: 0) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 12) {
-                    title("이제 들어 보세요")
-                    caption("찍은 음이 박자에 맞춰 소리 나요. 이 악보에 이어서 써도 되고, 빈 악보로 새로 시작해도 돼요.")
-                }
-                .padding(24)
-                .frame(maxWidth: 560, alignment: .leading)
-                .frame(maxWidth: .infinity)
-            }
+        layout {
+            title("이제 들어 보세요")
+            caption("찍은 음이 박자에 맞춰 소리 나요. 이 악보에 이어서 써도 되고, 빈 악보로 새로 시작해도 돼요.")
+        } stage: {
             staff
             Button {
                 audio.isPlaying ? vm.stop() : vm.play()
             } label: {
                 Image(systemName: audio.isPlaying ? "stop.fill" : "play.fill")
-                    .font(.title)
+                    .font(isShort ? .title2 : .title)
                     .foregroundStyle(.white)
-                    .frame(width: 72, height: 72)
+                    .frame(width: isShort ? 56 : 72, height: isShort ? 56 : 72)
                     .background(audio.isPlaying ? Color.red : Color.accentColor, in: Circle())
             }
             .accessibilityLabel(audio.isPlaying ? Text("정지") : Text("재생"))
-            .padding(.vertical, 12)
+            .padding(.vertical, isShort ? 4 : 12)
+        } actions: {
             primaryButton("이 악보로 시작", enabled: true) { onFinish(true) }
             Button("빈 악보로 시작") {
                 vm.stop()
                 vm.clearAll()
                 onFinish(true)
             }
-            .padding(.bottom, 16)
+            .padding(.bottom, isShort ? 8 : 16)
+        }
+    }
+
+    // MARK: - Layout
+
+    /// 세로가 넉넉하면 글 → 오선 → 단추를 위에서 아래로 쌓는다.
+    /// 가로로 누운 아이폰은 세로가 모자라 글이 잘리므로, 글과 단추를 왼쪽에 두고 오선을 오른쪽에 둔다.
+    @ViewBuilder
+    private func layout(@ViewBuilder text: () -> some View, @ViewBuilder stage: () -> some View,
+                        @ViewBuilder actions: () -> some View) -> some View {
+        if isShort {
+            HStack(spacing: 0) {
+                VStack(spacing: 0) {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 10) { text() }
+                            .padding(.horizontal, 24)
+                            .padding(.vertical, 12)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    actions()
+                }
+                .frame(maxWidth: 360)
+                VStack(spacing: 0) { stage() }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+        } else {
+            VStack(spacing: 0) {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 12) { text() }
+                        .padding(24)
+                        .frame(maxWidth: 560, alignment: .leading)
+                        .frame(maxWidth: .infinity)
+                }
+                stage()
+                actions()
+            }
         }
     }
 
@@ -167,7 +209,7 @@ struct OnboardingView: View {
 
     private func title(_ key: LocalizedStringKey) -> some View {
         Text(key)
-            .font(.title.bold())
+            .font(isShort ? .title2.bold() : .title.bold())
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityAddTraits(.isHeader)
     }
@@ -184,13 +226,13 @@ struct OnboardingView: View {
         Button(action: action) {
             Text(key)
                 .font(.headline)
-                .frame(maxWidth: 520, minHeight: 52)
+                .frame(maxWidth: 520, minHeight: isShort ? 44 : 52)
         }
         .buttonStyle(.borderedProminent)
         .buttonBorderShape(.roundedRectangle(radius: 14))
         .disabled(!enabled)
         .padding(.horizontal, 24)
-        .padding(.vertical, 12)
+        .padding(.vertical, isShort ? 8 : 12)
     }
 
     private func go(to next: Int) {
