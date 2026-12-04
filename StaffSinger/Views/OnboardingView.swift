@@ -3,8 +3,9 @@
 //  StaffSinger
 //
 //  처음 연 사람에게 세 단계로 앱의 핵심을 직접 해 보게 한다.
-//  1) 주로 보는 음자리표 고르기 → 2) 오선을 눌러 음표 세 개 찍기 → 3) 들어 보고 시작.
-//  편집 화면과 같은 악보 · 소리 엔진을 쓰므로, 여기서 찍은 음이 그대로 첫 악보가 된다.
+//  1) 예시 악보를 보고 소리를 떠올린 뒤 재생해 맞춰 보기 → 2) 주로 보는 음자리표 고르기
+//  → 3) 오선을 눌러 음표 세 개 찍고 들어 본 뒤 시작.
+//  편집 화면과 같은 악보 · 소리 엔진을 쓰므로, 여기서 찍은 음이 그대로 첫 악보가 된다(예시 악보는 남기지 않는다).
 //
 
 import SwiftUI
@@ -17,6 +18,10 @@ struct OnboardingView: View {
     let onFinish: (_ completed: Bool) -> Void
 
     @State private var step = 0
+    /// 예시 악보를 한 번이라도 재생했는가 (그때부터 다음으로 갈 수 있다)
+    @State private var heard = false
+    /// 예시 악보를 이 안내가 올렸는가 — 그럴 때만 지운다. 이미 악보가 있는 사람 것은 건드리지 않는다.
+    @State private var showsSample = false
     /// VoiceOver 로는 오선을 누를 수 없어(앱 전체와 같이) 건반으로 음을 넣는다.
     @State private var keyboardOctave = 4
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -33,12 +38,13 @@ struct OnboardingView: View {
         VStack(spacing: 0) {
             header
             switch step {
-            case 0: clefStep
-            case 1: placeStep
-            default: listenStep
+            case 0: imagineStep
+            case 1: clefStep
+            default: placeStep
             }
         }
         .background(Color(.systemBackground).ignoresSafeArea())
+        .onAppear(perform: loadSample)
         .onDisappear { vm.stop() }
     }
 
@@ -57,7 +63,10 @@ struct OnboardingView: View {
             .accessibilityLabel(Text("\(stepCount)단계 중 \(step + 1)단계"))
             Spacer()
             if step < stepCount - 1 {
-                Button("건너뛰기") { onFinish(false) }
+                Button("건너뛰기") {
+                    removeSample()
+                    onFinish(false)
+                }
             }
         }
         .padding(.horizontal, 20)
@@ -65,7 +74,48 @@ struct OnboardingView: View {
         .padding(.top, 8)
     }
 
-    // MARK: - 1. 음자리표
+    // MARK: - 1. 소리 떠올리기
+
+    private var imagineStep: some View {
+        layout {
+            title("이 악보, 소리가 떠오르나요?")
+            caption("머릿속으로 먼저 불러 보고, 재생해서 맞춰 보세요.")
+        } stage: {
+            // 보기만 하는 악보 — 눌러도 음이 찍히지 않는다
+            staff.allowsHitTesting(false)
+            playButton
+                // 아직 안 들어 본 사람에게는 단추가 숨 쉬듯 움직여 누를 곳을 알려 준다
+                .phaseAnimator([false, true]) { view, grown in
+                    view.scaleEffect(grown && !heard && !reduceMotion ? 1.12 : 1)
+                } animation: { _ in .easeInOut(duration: 0.7) }
+        } actions: {
+            primaryButton("다음", enabled: heard) {
+                removeSample()
+                go(to: 1)
+            }
+        }
+    }
+
+    /// 누구나 아는 쉬운 가락 여덟 음 (베토벤 '환희의 송가' 첫 소절)
+    private func loadSample() {
+        guard vm.score.notes.isEmpty else {
+            step = 1
+            return
+        }
+        vm.score.notes = [64, 64, 65, 67, 67, 65, 64, 62].enumerated().map { index, midi in
+            ScoreNote(pitch: Pitch(midi: midi), duration: .quarter, beatOffset: Double(index))
+        }
+        showsSample = true
+    }
+
+    private func removeSample() {
+        guard showsSample else { return }
+        vm.stop()
+        vm.score.notes = []
+        showsSample = false
+    }
+
+    // MARK: - 2. 음자리표
 
     private var clefStep: some View {
         let text = VStack(alignment: .leading, spacing: 16) {
@@ -77,7 +127,7 @@ struct OnboardingView: View {
                 Button {
                     vm.setClef(c)
                     keyboardOctave = c == .bass ? 2 : (c == .alto ? 3 : 4)
-                    go(to: 1)
+                    go(to: 2)
                 } label: {
                     Text(c.displayName)
                         .font(.headline)
@@ -108,18 +158,24 @@ struct OnboardingView: View {
         }
     }
 
-    // MARK: - 2. 음표 찍기
+    // MARK: - 3. 음표 찍기 · 들어 보기 · 시작
 
     private var placeStep: some View {
-        layout {
-            title("오선을 눌러 음표를 찍어 보세요")
-            caption(voiceOver
-                    ? "건반을 누르면 그 음이 악보에 적히고 바로 소리가 나요. 세 개만 적어 볼까요?"
-                    : "누른 높이의 소리가 바로 나요. 손가락을 위아래로 옮기면 음도 따라 바뀌어요. 세 개만 찍어 볼까요?")
-            Text(verbatim: "\(min(placed, notesToPlace)) / \(notesToPlace)")
-                .font(.title3.monospacedDigit().weight(.semibold))
-                .foregroundStyle(placed >= notesToPlace ? Color.accentColor : .secondary)
-                .accessibilityHidden(true)
+        let done = placed >= notesToPlace
+        return layout {
+            if done {
+                title("이제 들어 보세요")
+                caption("찍은 음이 박자에 맞춰 소리 나요. 이 악보에 이어서 써도 되고, 빈 악보로 새로 시작해도 돼요.")
+            } else {
+                title("오선을 눌러 음표를 찍어 보세요")
+                caption(voiceOver
+                        ? "건반을 누르면 그 음이 악보에 적히고 바로 소리가 나요. 세 개만 적어 볼까요?"
+                        : "누른 높이의 소리가 바로 나요. 손가락을 위아래로 옮기면 음도 따라 바뀌어요. 세 개만 찍어 볼까요?")
+                Text(verbatim: "\(min(placed, notesToPlace)) / \(notesToPlace)")
+                    .font(.title3.monospacedDigit().weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
+            }
         } stage: {
             staff
             if voiceOver {
@@ -127,32 +183,9 @@ struct OnboardingView: View {
                     vm.addNote(pitch: p.isAccidental ? p : vm.keyed(p))
                 }
             }
+            if done { playButton }
         } actions: {
-            primaryButton("다음", enabled: placed >= notesToPlace) { go(to: 2) }
-        }
-    }
-
-    // MARK: - 3. 들어 보기 · 시작
-
-    private var listenStep: some View {
-        layout {
-            title("이제 들어 보세요")
-            caption("찍은 음이 박자에 맞춰 소리 나요. 이 악보에 이어서 써도 되고, 빈 악보로 새로 시작해도 돼요.")
-        } stage: {
-            staff
-            Button {
-                audio.isPlaying ? vm.stop() : vm.play()
-            } label: {
-                Image(systemName: audio.isPlaying ? "stop.fill" : "play.fill")
-                    .font(isShort ? .title2 : .title)
-                    .foregroundStyle(.white)
-                    .frame(width: isShort ? 56 : 72, height: isShort ? 56 : 72)
-                    .background(audio.isPlaying ? Color.red : Color.accentColor, in: Circle())
-            }
-            .accessibilityLabel(audio.isPlaying ? Text("정지") : Text("재생"))
-            .padding(.vertical, isShort ? 4 : 12)
-        } actions: {
-            primaryButton("이 악보로 시작", enabled: true) { onFinish(true) }
+            primaryButton("이 악보로 시작", enabled: done) { onFinish(true) }
             Button("빈 악보로 시작") {
                 vm.stop()
                 vm.clearAll()
@@ -160,6 +193,25 @@ struct OnboardingView: View {
             }
             .padding(.bottom, isShort ? 8 : 16)
         }
+    }
+
+    private var playButton: some View {
+        Button {
+            if audio.isPlaying {
+                vm.stop()
+            } else {
+                vm.play()
+                heard = true
+            }
+        } label: {
+            Image(systemName: audio.isPlaying ? "stop.fill" : "play.fill")
+                .font(isShort ? .title2 : .title)
+                .foregroundStyle(.white)
+                .frame(width: isShort ? 56 : 72, height: isShort ? 56 : 72)
+                .background(audio.isPlaying ? Color.red : Color.accentColor, in: Circle())
+        }
+        .accessibilityLabel(audio.isPlaying ? Text("정지") : Text("재생"))
+        .padding(.vertical, isShort ? 4 : 12)
     }
 
     // MARK: - Layout
