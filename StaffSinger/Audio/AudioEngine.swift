@@ -44,9 +44,17 @@ final class AudioEngine: ObservableObject {
     private var playbackTask: Task<Void, Never>? = nil
 
     init() {
-        // Default both on the first launch; honor the saved choice afterwards.
+        // 저장한 선택이 있으면 그대로. 없으면 새로 깐 사람은 메트로놈을 끈 채로 시작한다 —
+        // 처음 찍은 음을 들을 때 박자 클릭이 섞이면 소리가 묻힌다. 쓰던 사람(음자리표를 고른 적 있음)은
+        // 지금처럼 켜 둔다. 한 번 정한 값은 적어 두어 다음 실행에서 바뀌지 않게 한다.
         let defaults = UserDefaults.standard
-        metronomeEnabled = defaults.object(forKey: Self.metronomeKey) as? Bool ?? true
+        if let saved = defaults.object(forKey: Self.metronomeKey) as? Bool {
+            metronomeEnabled = saved
+        } else {
+            let isExistingUser = ScoreViewModel.savedClef != nil
+            metronomeEnabled = isExistingUser
+            defaults.set(isExistingUser, forKey: Self.metronomeKey)
+        }
         countInEnabled = defaults.object(forKey: Self.countInKey) as? Bool ?? true
         buildGraph()
         Task { await setSession(recording: false) }   // starts the engine once the session is ready
