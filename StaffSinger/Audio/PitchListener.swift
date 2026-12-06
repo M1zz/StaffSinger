@@ -143,6 +143,8 @@ enum PitchDetector {
         let a = cmnd[tau - 1], b = cmnd[tau], c = cmnd[tau + 1]
         let bend = a + c - 2 * b
         let period = Double(tau) + (abs(bend) > 1e-9 ? Double((a - c) / (2 * bend)) : 0)
+        // 끝자리에서 보간이 튀면 주기가 0 이하가 된다. 그 값은 hear() 의 Int(log2(…)) 에서 NaN 으로 앱을 멈춘다.
+        guard period > 0 else { return nil }
         return sampleRate / period
     }
 }

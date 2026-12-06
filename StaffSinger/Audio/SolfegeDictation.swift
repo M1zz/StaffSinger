@@ -273,8 +273,10 @@ final class SolfegeDictation: ObservableObject {
         framesLock.lock(); framesSeen = 0; framesLock.unlock()
 
         let input = engine.inputNode
-        let format = input.outputFormat(forBus: 0)
-        guard format.sampleRate > 0 else {
+        // 허밍(PitchListener)이 1.0.6 에서 죽던 것과 같은 자리: 세션을 막 바꾼 뒤 outputFormat 은 옛 값일 수 있고,
+        // 그 형식으로 탭을 걸면 AVAudioEngine 이 ObjC 예외를 던진다. 마이크(하드웨어) 형식으로 보고, 탭엔 nil.
+        let format = input.inputFormat(forBus: 0)
+        guard format.sampleRate > 0, format.channelCount > 0 else {
             throw NSError(domain: "SolfegeDictation", code: 1, userInfo: [
                 NSLocalizedDescriptionKey: String(localized: "마이크 입력을 찾지 못했습니다.")
             ])
@@ -282,7 +284,7 @@ final class SolfegeDictation: ObservableObject {
         tapSampleRate = format.sampleRate
 
         input.removeTap(onBus: 0)
-        input.installTap(onBus: 0, bufferSize: 2048, format: format) { [weak self] buffer, _ in
+        input.installTap(onBus: 0, bufferSize: 2048, format: nil) { [weak self] buffer, _ in
             guard let self else { return }
             self.framesLock.lock()
             self.framesSeen += AVAudioFramePosition(buffer.frameLength)
