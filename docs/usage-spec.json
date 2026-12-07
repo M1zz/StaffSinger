@@ -7,7 +7,9 @@
   "appId": "com.devkoan.StaffSinger",
   "appName": "초견",
   "eventLabels": {
-    "score_played": "악보를 소리로 들음"
+    "score_played": "악보를 소리로 들음",
+    "onboarding_completed": "첫 안내를 끝까지 봄",
+    "onboarding_skipped": "첫 안내를 건너뜀"
   },
   "release": {
     "coreAction": {
@@ -17,6 +19,6 @@
       ],
       "note": "악보를 재생해 박자와 음높이를 귀로 확인하는 순간이 이 앱이 있는 이유다."
     },
-    "onboarding": false
+    "onboarding": true
   }
 }

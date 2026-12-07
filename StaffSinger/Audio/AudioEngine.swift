@@ -60,9 +60,10 @@ final class AudioEngine: ObservableObject {
     private var playbackTask: Task<Void, Never>? = nil
 
     init() {
-        // Default both on the first launch; honor the saved choice afterwards.
+        // 메트로놈은 꺼진 채로 시작한다 — 찍은 음을 들을 때 박자 클릭이 섞이면 소리가 묻힌다.
+        // 직접 켜거나 끈 적이 있는 사람은 그 선택 그대로다.
         let defaults = UserDefaults.standard
-        metronomeEnabled = defaults.object(forKey: Self.metronomeKey) as? Bool ?? true
+        metronomeEnabled = defaults.object(forKey: Self.metronomeKey) as? Bool ?? false
         countInEnabled = defaults.object(forKey: Self.countInKey) as? Bool ?? true
         buildGraph()
         Task { await setSession(recording: false) }   // starts the engine once the session is ready
