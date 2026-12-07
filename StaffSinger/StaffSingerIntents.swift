@@ -6,6 +6,10 @@
 //   - "초견으로 악보 찍어줘": 카메라를 연다(찍으면 음표로 읽는다).
 //   - "초견 재생": 지금 악보를 들려준다.
 //   - "초견 계이름 받아쓰기": 도레미로 말해 음표를 적는 화면을 연다.
+//   - "초견으로 음 들려줘": 계이름 글("도 레 미 솔", "C4:4 E4:8")을 받아 악보에 적고 들려준다.
+//     다른 앱 · 단축어가 만든 글도 그대로 받는다. 받아쓰기와 같은 Pro 체험(세 번)을 쓴다.
+//
+//  악보는 기기에 저장하지 않는 한 장짜리라 앱을 열지 않고 돌려줄 기록이 없다 — 대답형 단축어는 두지 않는다.
 //
 
 import AppIntents
@@ -13,7 +17,7 @@ import Foundation
 
 @MainActor @Observable
 final class StaffSingerRouter {
-    enum Request { case scan, play, dictation }
+    enum Request: Equatable { case scan, play, dictation, notes(String) }
     static let shared = StaffSingerRouter()
     /// 첫 화면이 받아 실행하고 비운다.
     var request: Request?
@@ -61,6 +65,37 @@ struct SolfegeDictationIntent: AppIntent {
     }
 }
 
+struct PlayNotesFromTextIntent: AppIntent {
+    static let title = LocalizedStringResource("계이름 글로 들려주기", comment: "Siri: write notes from text and play them")
+    static let description = IntentDescription(
+        LocalizedStringResource("\"도 레 미 솔\"이나 \"C4:4 E4:8\" 같은 글을 음표로 적고 바로 들려줍니다.",
+                                comment: "Siri: play notes from text description. Keep the note examples as they are")
+    )
+    static let openAppWhenRun = true
+
+    @Parameter(title: LocalizedStringResource("계이름", comment: "Siri: the notes to write, as text"),
+               requestValueDialog: IntentDialog(LocalizedStringResource("어떤 음을 적을까요?", comment: "Siri: asks for the notes")))
+    var notes: String
+
+    static var parameterSummary: some ParameterSummary {
+        Summary("\(\.$notes) 들려주기")
+    }
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        guard !ScoreTextFormat.parse(notes).isEmpty else { throw NotesIntentError.unreadable }
+        StaffSingerRouter.shared.request = .notes(notes)
+        return .result()
+    }
+}
+
+enum NotesIntentError: Error, CustomLocalizedStringResourceConvertible {
+    case unreadable
+    var localizedStringResource: LocalizedStringResource {
+        LocalizedStringResource("음표로 읽을 수 있는 계이름이 없어요.", comment: "Siri: the text had no notes")
+    }
+}
+
 struct StaffSingerShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
@@ -89,6 +124,15 @@ struct StaffSingerShortcuts: AppShortcutsProvider {
             ],
             shortTitle: "Note Dictation",
             systemImageName: "mic"
+        )
+        AppShortcut(
+            intent: PlayNotesFromTextIntent(),
+            phrases: [
+                "Play notes in \(.applicationName)",
+                "Write notes in \(.applicationName)"
+            ],
+            shortTitle: "Play Notes",
+            systemImageName: "music.note.list"
         )
     }
 }

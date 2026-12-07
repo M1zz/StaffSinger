@@ -158,6 +158,14 @@ struct ContentView: View {
             case .scan: showApertureCamera = true
             case .play: vm.play()
             case .dictation: openPro(.dictation) { showDictation = true }
+            // 다른 앱 · Siri 가 넘긴 계이름 글. 말로 음표를 적는 일이라 받아쓰기와 같은 Pro 체험을 쓴다.
+            case .notes(let text):
+                openPro(.dictation) {
+                    let notes = ScoreTextFormat.parse(text)
+                    guard !notes.isEmpty else { return }
+                    importDictated(notes)
+                    vm.play()
+                }
             }
         }
         .sheet(item: $paywallFeature) { ProPaywallView(highlight: $0) }

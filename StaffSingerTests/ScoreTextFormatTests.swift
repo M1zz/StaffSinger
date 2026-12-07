@@ -270,3 +270,17 @@ final class SpokenReadingTests: XCTestCase {
         XCTAssertEqual(read("도 온음표 레 온음표 미 온음표").count, 2)
     }
 }
+
+/// Siri "초견으로 음 들려줘" 가 받는 글 — 말로 한 계이름 · 글자 음이름 · 읽을 수 없는 글.
+final class SpokenNotesTextTests: XCTestCase {
+    func testBareSolfegeAndLettersBecomeQuarterNotes() {
+        let solfege = ScoreTextFormat.parse("도 레 미 솔")
+        XCTAssertEqual(solfege.count, 4)
+        XCTAssertEqual(solfege.map(\.pitch.midi), [60, 62, 64, 67])
+        XCTAssertEqual(ScoreTextFormat.parse("C D E G").map(\.pitch.midi), [60, 62, 64, 67])
+    }
+
+    func testTextWithoutNotesIsEmpty() {
+        XCTAssertTrue(ScoreTextFormat.parse("안녕하세요").isEmpty)
+    }
+}
