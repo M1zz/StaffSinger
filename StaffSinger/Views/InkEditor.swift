@@ -110,6 +110,7 @@ struct InkEditor: View {
                 Spacer(minLength: 0)
                 entryPicker
                 moreMenu
+                settingsButton
             }
         }
         .dynamicTypeSize(...Self.maxType)
@@ -217,9 +218,6 @@ struct InkEditor: View {
                 }
             }
 
-            Section {
-                Button("설정", systemImage: "slider.horizontal.3", action: onSettings)
-            }
         } label: {
             Image(systemName: "ellipsis")
                 .font(.title3.weight(.semibold))
@@ -228,6 +226,19 @@ struct InkEditor: View {
                 .contentShape(Rectangle())
         }
         .accessibilityLabel("더 보기")
+    }
+
+    /// 설정은 늘 보이는 자리에 둔다. Pro · 구매 복원이 이 안에 있어 한 번에 닿아야 한다.
+    private var settingsButton: some View {
+        Button(action: onSettings) {
+            Image(systemName: "gearshape")
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(InkPalette.ink)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("설정")
     }
 
     /// 사진에서 읽은 음 가운데 확인이 필요한 것. 누르면 다음 음으로 가고, 그 음 위에서는 "맞아요".
