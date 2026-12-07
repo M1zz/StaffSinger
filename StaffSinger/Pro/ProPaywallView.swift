@@ -40,7 +40,7 @@ struct ProPaywallView: View {
                     if pro.hasPro {
                         Label("초견 Pro 를 쓰고 있어요. 고마워요.", systemImage: "checkmark.seal.fill")
                             .font(.body.weight(.semibold))
-                            .foregroundStyle(Color.accentColor)
+                            .foregroundStyle(.tint)   // 앱 색. 새 디자인에서는 먹색 틴트를 따른다
                     } else {
                         plans
                     }
@@ -88,7 +88,7 @@ struct ProPaywallView: View {
                 Label("\(highlight.title) 무료 체험 \(ProFeature.freeUses)번을 모두 썼어요.",
                       systemImage: highlight.systemImage)
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(Color.accentColor)
+                    .foregroundStyle(.tint)   // 앱 색. 새 디자인에서는 먹색 틴트를 따른다
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -137,7 +137,7 @@ struct ProPaywallView: View {
             check
         }
         .font(.body.weight(feature == highlight ? .semibold : .regular))
-        .foregroundStyle(feature == highlight ? Color.accentColor : .primary)
+        .foregroundStyle(feature == highlight ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(feature.title))
         .accessibilityValue(Text("무료는 \(trial), Pro 는 제한 없음"))
@@ -146,7 +146,7 @@ struct ProPaywallView: View {
     private var check: some View {
         Image(systemName: "checkmark")
             .font(.body.weight(.bold))
-            .foregroundStyle(Color.accentColor)
+            .foregroundStyle(.tint)   // 앱 색. 새 디자인에서는 먹색 틴트를 따른다
             .frame(minWidth: 44)
     }
 
@@ -196,7 +196,7 @@ struct ProPaywallView: View {
                 Text(title).foregroundStyle(.primary)
                 Spacer()
                 Image(systemName: selected ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(selected ? Color.accentColor : .secondary)
+                    .foregroundStyle(selected ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
                     .accessibilityHidden(true)
             }
             .frame(minHeight: 44)

@@ -280,10 +280,10 @@ struct EditorToolbar: View {
 /// shipping the Unicode Musical Symbols block.
 struct NoteDurationGlyph: View {
     let duration: NoteDuration
+    var color: Color = .primary
 
     var body: some View {
         Canvas { ctx, size in
-            let color = Color.primary
             let w = size.width, h = size.height
 
             // Note head: ~13 x 9 ellipse, slightly tilted, lower-left of the box.
@@ -354,10 +354,10 @@ struct NoteDurationGlyph: View {
 /// Unicode rest glyphs aren't in the system font).
 struct RestGlyph: View {
     let duration: NoteDuration
+    var color: Color = .primary
 
     var body: some View {
         Canvas { ctx, size in
-            let color = Color.primary
             let cx = size.width / 2
             let midY = size.height / 2
             switch duration {

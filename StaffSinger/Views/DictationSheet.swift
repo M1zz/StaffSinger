@@ -15,6 +15,9 @@ import LeeoKit
 struct DictationSheet: View {
     @ObservedObject var dictation: SolfegeDictation
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// 새 디자인: 먹색 하나로 맞추고, 설명은 꼭 필요한 한 줄만 (→ InkEditor.swift).
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
+    private var accent: Color { InkPalette.accent(newDesign) }
     /// Tempo / time signature the take is counted and quantized against.
     let score: Score
     let onImport: ([ScoreNote]) -> Void
@@ -81,7 +84,7 @@ struct DictationSheet: View {
             VStack(spacing: 6) {
                 Text("\(beatsLeft)")
                     .font(.system(size: 72, weight: .bold, design: .rounded))
-                    .foregroundColor(.accentColor)
+                    .foregroundColor(accent)
                     .contentTransition(.numericText())
                 Text("준비").font(.subheadline).foregroundColor(.secondary)
             }
@@ -92,7 +95,7 @@ struct DictationSheet: View {
             VStack(spacing: 8) {
                 Image(systemName: "waveform")
                     .font(.system(size: 48, weight: .semibold))
-                    .foregroundColor(.red)
+                    .foregroundColor(newDesign ? InkPalette.ink : .red)
                     .symbolEffect(.variableColor.iterative, options: .repeating, isActive: !reduceMotion)
                     .accessibilityHidden(true)
                 Text(dictation.grid == .spoken
@@ -105,7 +108,7 @@ struct DictationSheet: View {
         case let .done(count):
             VStack(spacing: 6) {
                 Image(systemName: "checkmark.circle.fill")
-                    .font(.system(size: 44)).foregroundColor(.green)
+                    .font(.system(size: 44)).foregroundColor(newDesign ? InkPalette.ink : .green)
                     .accessibilityHidden(true)
                 Text("\(count)개 음표를 받아썼습니다")
                     .font(.headline)
@@ -115,7 +118,7 @@ struct DictationSheet: View {
         case let .failed(message):
             VStack(spacing: 6) {
                 Image(systemName: "exclamationmark.triangle.fill")
-                    .font(.system(size: 34)).foregroundColor(.orange)
+                    .font(.system(size: 34)).foregroundColor(newDesign ? InkPalette.ink : .orange)
                     .accessibilityHidden(true)
                 Text(message)
                     .font(.footnote)
@@ -142,11 +145,12 @@ struct DictationSheet: View {
                 Text("이 악보는 이렇게 읽어요", comment: "Heading above the worked example in solfège dictation")
                     .font(.caption.weight(.semibold)).foregroundColor(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                ExampleScore(spoken: spoken)
+                ExampleScore(spoken: spoken, wordColor: accent)
             }
             .padding(.horizontal, 12).padding(.vertical, 8)
             .background(Color(.systemGray6))
-            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .clipShape(RoundedRectangle(cornerRadius: newDesign ? 5 : 12))
+            if !newDesign {
             Text(spoken
                  ? String(localized: "쉼표는 \"4분쉼표\", 점음표는 \"도 점4분음표\"처럼 말해요. 계이름만 말하고 길이는 받아쓴 뒤에 정해도 돼요.",
                           comment: "How to read a score aloud, with lengths in words, in solfège dictation")
@@ -155,6 +159,7 @@ struct DictationSheet: View {
                 .font(.caption).foregroundColor(.secondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
+            }
         }
     }
 
@@ -167,9 +172,12 @@ struct DictationSheet: View {
                 .font(.headline)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 14)
-                .background(dictation.isBusy ? Color.red : Color.accentColor)
-                .foregroundColor(.white)
-                .clipShape(RoundedRectangle(cornerRadius: 14))
+                .background(newDesign ? (dictation.isBusy ? InkPalette.paper : InkPalette.ink)
+                                      : (dictation.isBusy ? Color.red : Color.accentColor))
+                .foregroundColor(newDesign ? (dictation.isBusy ? InkPalette.ink : InkPalette.paper) : .white)
+                .clipShape(RoundedRectangle(cornerRadius: newDesign ? 5 : 14))
+                .overlay(RoundedRectangle(cornerRadius: 5)
+                    .strokeBorder(newDesign && dictation.isBusy ? InkPalette.ink : .clear, lineWidth: 1.5))
         }
         .buttonStyle(.plain)
     }
@@ -227,8 +235,8 @@ struct DictationSheet: View {
         .accessibilityLabel((note.isRest ? String(localized: "쉼표") : note.pitch.accessibilityLabel)
                             + ", " + note.durationLabel)
         .padding(.horizontal, 8).padding(.vertical, 5)
-        .background(Color.accentColor.opacity(0.12))
-        .clipShape(RoundedRectangle(cornerRadius: 8))
+        .background(accent.opacity(0.12))
+        .clipShape(RoundedRectangle(cornerRadius: newDesign ? 5 : 8))
     }
 
     /// Lengths for one dictated note — how a reading that named the notes
@@ -270,11 +278,13 @@ struct DictationSheet: View {
                     }
                 }
                 .pickerStyle(.segmented)
+                if !newDesign {
                 Text(dictation.grid == .spoken
                      ? String(localized: "계이름 뒤에 음 길이를 말합니다. 메트로놈 없이 편한 속도로 읽으세요.")
                      : String(localized: "말한 시점을 가장 가까운 \(dictation.grid.label)음표 자리로 맞춥니다."))
                     .font(.caption).foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
+                }
             }
 
             VStack(alignment: .leading, spacing: 6) {
@@ -283,11 +293,13 @@ struct DictationSheet: View {
                     .font(.subheadline)
                 Toggle("옥타브 자동 맞춤", isOn: $dictation.autoOctave)
                     .font(.subheadline)
+                if !newDesign {
                 Text(dictation.autoOctave
                      ? String(localized: "앞 음과 가까운 옥타브를 고릅니다. \"시 도\"가 반음 위로 올라갑니다.")
                      : String(localized: "모든 음이 시작 옥타브에 들어갑니다."))
                     .font(.caption).foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
+                }
             }
 
             Divider()
@@ -334,6 +346,7 @@ private struct ExampleScore: View {
     /// Reading aloud shows the length to say under each name; timed dictation
     /// shows the beat it falls on.
     var spoken = false
+    var wordColor: Color = .accentColor
     /// The lengths as they are said, in the language the app listens in.
     private static let lengths = ScoreTextFormat.usesKoreanNotation
         ? ["4분음표", "4분음표", "8분음표", "8분음표", "4분음표"]
@@ -383,7 +396,7 @@ private struct ExampleScore: View {
                 stemTops.append(stemTop)
 
                 ctx.draw(Text(verbatim: Self.words[index]).font(.subheadline.weight(.bold))
-                            .foregroundColor(.accentColor),
+                            .foregroundColor(wordColor),
                          at: CGPoint(x: x, y: bottom + 30))
                 if spoken {
                     ctx.draw(Text(verbatim: Self.lengths[index]).font(.caption2).foregroundColor(.secondary),

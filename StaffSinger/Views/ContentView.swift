@@ -25,7 +25,11 @@ struct ContentView: View {
     /// left for left-handed use.
     @AppStorage("settingsPanelOnLeft") private var settingsPanelOnLeft = false
     /// On-screen piano for tap-to-add note entry.
-    @State private var showKeyboard = false
+    @State private var showKeyboard = LeeoPreview.isOn("design.new")   // 새 디자인은 건반으로 연다
+    /// 새 디자인 "흰 종이와 먹색 음표" (→ InkEditor.swift). 설정 ▸ 앞으로 만들 기능의 스위치로 켠다.
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
+    /// 새 디자인의 악보 설정 한 칸(템포 · 박자표 · 조표)이 열려 있나.
+    @State private var showScoreSettings = false
     @AppStorage("keyboardStartOctave") private var keyboardStartOctave = 4
 
     // Reference-photo import ("photograph two measures, transcribe by hand").
@@ -85,7 +89,7 @@ struct ContentView: View {
             editor
         } result: {
             ZStack {
-                StaffView(vm: vm, audio: audio, hum: hum, showsCursor: pianoUp)
+                StaffView(vm: vm, audio: audio, hum: hum, showsCursor: newDesign ? showKeyboard : pianoUp)
                 ReferenceOverlay(store: reference, onTranscribe: runTranscription)
             }
             .environment(\.foldLayout, .single)
@@ -186,8 +190,10 @@ struct ContentView: View {
         // Paper color is applied as a background so it bleeds edge-to-edge
         // WITHOUT pulling the content out of the safe area.
         .background(
-            Color(.systemBackground).ignoresSafeArea()
+            (newDesign ? InkPalette.paper : Color(.systemBackground)).ignoresSafeArea()
         )
+        // 새 디자인에는 파란 앱 색이 없다. 시트 · 설정의 링크와 스위치까지 먹색을 따른다.
+        .tint(newDesign ? InkPalette.tint : nil)
         .animation(panelSpring, value: showSettings)
         .animation(panelSpring, value: showKeyboard)
         #if DEBUG
@@ -212,6 +218,16 @@ struct ContentView: View {
     /// 악보 · 건반 · 떠 있는 단추. 펼친 화면에서는 악보와 참고 사진이 결과 쪽 판으로 옮겨 간다.
     private var editor: some View {
         ZStack {
+            if newDesign {
+                InkEditor(vm: vm, audio: audio, hum: hum,
+                          showKeyboard: $showKeyboard,
+                          keyboardStartOctave: $keyboardStartOctave,
+                          showScoreSettings: $showScoreSettings,
+                          dictationOpen: showDictation,
+                          onDictation: { openPro(.dictation) { showDictation = true } },
+                          onPhoto: { showSourceDialog = true },
+                          onSettings: { showSettings = true })
+            } else {
             // Staff + controls stay inside the safe area so nothing tucks under
             // the Dynamic Island / camera or the home indicator. When the piano
             // is up we reserve the bottom for it so the staff lifts clear.
@@ -234,6 +250,7 @@ struct ContentView: View {
                 bottomArea
             }
             .animation(.easeOut(duration: 0.15), value: vm.liveReadout)
+            }
 
             // Floating reference photo (drag/opacity/hide), above everything.
             if !fold.isUnfolded {
@@ -247,7 +264,7 @@ struct ContentView: View {
     }
 
     #if DEBUG
-    /// App Store screenshots: `-screenshotScene piano|staff|playback|dictation|paywall|settings`
+    /// App Store screenshots: `-screenshotScene piano|staff|playback|dictation|paywall|settings|scoresettings`
     /// opens the app on that screen with a short sample melody already written.
     /// Debug builds only — never compiled into what ships.
     private func applyScreenshotScene() {
@@ -261,11 +278,14 @@ struct ContentView: View {
             "G4:4 E4:8 E4:8 F4:4 D4:8 D4:8 C4:8 D4:8 E4:8 F4:8 G4:4 G4:4"))
         switch scene {
         case "piano": showKeyboard = true
+        case "staff": showKeyboard = false   // 새 디자인은 건반으로 열리므로 오선 장면은 건반을 내린다
         case "playback":
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) { vm.play() }
         case "dictation": showDictation = true
         case "paywall": paywallFeature = .dictation
         case "settings": showSettings = true
+        case "scoresettings":
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) { showScoreSettings = true }
         default: break
         }
     }

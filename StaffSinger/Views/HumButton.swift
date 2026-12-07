@@ -10,6 +10,7 @@
 import SwiftUI
 import UIKit
 import AVFoundation
+import LeeoKit
 
 struct HumButton: View {
     @ObservedObject var listener: PitchListener
@@ -19,19 +20,21 @@ struct HumButton: View {
 
     @State private var holding = false
     @State private var micDenied = false
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
 
     var body: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: 10)
-                .fill(listener.isListening ? Color.accentColor : Color.accentColor.opacity(0.12))
+            let accent = InkPalette.accent(newDesign)
+            RoundedRectangle(cornerRadius: newDesign ? 5 : 10)
+                .fill(listener.isListening ? accent : accent.opacity(0.12))
             if let midi = listener.heardMidi {
                 Text(Pitch(midi: midi, prefersFlat: keySignature < 0).name)
                     .font(.system(size: 17, weight: .heavy, design: .rounded))
-                    .foregroundColor(.white)
+                    .foregroundColor(InkPalette.onAccent(newDesign))
             } else {
                 Image(systemName: listener.isListening ? "waveform" : "mic.fill")
                     .font(.system(size: 18, weight: .semibold))
-                    .foregroundColor(listener.isListening ? .white : .accentColor)
+                    .foregroundColor(listener.isListening ? InkPalette.onAccent(newDesign) : accent)
             }
         }
         .contentShape(Rectangle())

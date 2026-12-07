@@ -22,6 +22,22 @@ final class AudioEngine: ObservableObject {
     /// an index: playback adds filler rests, so its groups don't line up with
     /// the score's own.
     @Published var currentBeat: Double? = nil
+    /// The clock the clicks follow, so a screen can show the beat that is sounding
+    /// now even through a held note (`currentBeat` only moves when a note starts).
+    /// Nil when nothing is playing.
+    @Published private(set) var pulse: Pulse? = nil
+
+    struct Pulse: Equatable {
+        let start: Date
+        let secondsPerBeat: Double
+        /// The bar of clicks before the music.
+        let countIn: Bool
+
+        /// Whole beats since `start` (0 for the first).
+        func beat(at date: Date) -> Int {
+            max(0, Int(date.timeIntervalSince(start) / secondsPerBeat + 0.02))
+        }
+    }
 
     // Settings the user can toggle. Persisted so a muted metronome stays muted
     // across launches. `metronomeEnabled` is the master switch for *all* clicks:
@@ -209,12 +225,16 @@ final class AudioEngine: ObservableObject {
             // off" means no clicking at all.
             if self.countInEnabled && self.metronomeEnabled {
                 let count = score.beatsPerMeasure
+                self.pulse = Pulse(start: .now, secondsPerBeat: secondsPerBeat, countIn: true)
                 for i in 0..<count {
                     if Task.isCancelled { return }
                     self.click(strong: i == 0)
                     try? await Task.sleep(nanoseconds: UInt64(secondsPerBeat * 1_000_000_000))
                 }
             }
+
+            if Task.isCancelled { return }
+            self.pulse = Pulse(start: .now, secondsPerBeat: secondsPerBeat, countIn: false)
 
             // --- Metronome track: schedule a click on every beat ---
             // We run it concurrently with the note scheduler so the beat is
@@ -256,6 +276,9 @@ final class AudioEngine: ObservableObject {
                 if Task.isCancelled { metronomeTask.cancel(); return }
 
                 self.currentBeat = group.beat
+                // 박 시계를 지금 울리는 음에 다시 맞춘다. 기다림이 조금씩 밀려도 박 표시가 음표보다 앞서지 않는다.
+                self.pulse = Pulse(start: Date.now.addingTimeInterval(-group.beat * secondsPerBeat),
+                                   secondsPerBeat: secondsPerBeat, countIn: false)
 
                 // Sound every note in the group (chord = simultaneous notes).
                 let sounding = group.notes.filter { !$0.isRest }
@@ -277,6 +300,7 @@ final class AudioEngine: ObservableObject {
 
             metronomeTask.cancel()
             self.currentBeat = nil
+            self.pulse = nil
             self.isPlaying = false
         }
     }
@@ -290,6 +314,7 @@ final class AudioEngine: ObservableObject {
         }
         isPlaying = false
         currentBeat = nil
+        pulse = nil
     }
 
     // MARK: - Metronome click

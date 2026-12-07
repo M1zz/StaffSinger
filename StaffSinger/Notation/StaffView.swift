@@ -9,6 +9,7 @@
 
 import SwiftUI
 import UIKit
+import LeeoKit
 
 /// Distinct color per voice / layer (0 = melody). Shared by the staff and the
 /// toolbar's layer picker so a note's color always matches its voice button.
@@ -24,6 +25,8 @@ struct StaffView: View {
     @ObservedObject var hum: PitchListener
     /// Shade the column the keys will rewrite (only while the piano is up).
     var showsCursor = false
+    /// 새 디자인: 흰 종이에 먹색 음표, 지금 울리는 음만 주황 (→ InkEditor.swift).
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
 
     private let lineSpacing: CGFloat = 18
     private let noteRadius: CGFloat = 7
@@ -86,7 +89,7 @@ struct StaffView: View {
                 .frame(width: outer.size.width / k, height: outer.size.height / k)
                 .scaleEffect(k, anchor: .topLeading)
         }
-        .background(Color(.systemBackground))
+        .background(newDesign ? InkPalette.paper : Color(.systemBackground))
         // 악보는 어느 언어에서도 왼쪽에서 오른쪽으로 흐른다 (아랍어에서도 뒤집지 않는다).
         .environment(\.layoutDirection, .leftToRight)
     }
@@ -321,7 +324,8 @@ struct StaffView: View {
                         isCursor: showsCursor && vm.cursorID == note.id,
                         isUnsure: vm.unsureIDs.contains(note.id),
                         beamed: beamedIDs.contains(note.id),
-                        keySignature: vm.score.keySignature
+                        keySignature: vm.score.keySignature,
+                        ink: newDesign
                     )
                     .allowsHitTesting(false)
                     .accessibilityHidden(true)
@@ -479,7 +483,7 @@ struct StaffView: View {
             let lx = m.musicStartX + CGFloat(clamped) * m.beatWidth + 16
             GhostPreview(pitch: pitch, pitchY: layout.y(for: pitch),
                          landingX: lx, leftEdge: m.leftEdge, rightEdge: m.rightEdge,
-                         layout: layout, radius: noteRadius)
+                         layout: layout, radius: noteRadius, ink: newDesign)
         }
     }
 
@@ -503,6 +507,7 @@ struct StaffView: View {
 
             NoteEditorPopover(
                 note: note,
+                ink: newDesign,
                 hum: hum,
                 keySignature: vm.score.keySignature,
                 onSung: { midi in
@@ -750,6 +755,9 @@ struct StaffView: View {
 
 private struct NoteEditorPopover: View {
     let note: ScoreNote
+    /// 새 디자인: 고른 칸은 먹색 바탕에 흰 글자.
+    var ink = false
+    private var accent: Color { InkPalette.accent(ink) }
     @ObservedObject var hum: PitchListener
     let keySignature: Int
     let onSung: (Int) -> Void
@@ -784,10 +792,10 @@ private struct NoteEditorPopover: View {
                         .background(
                             RoundedRectangle(cornerRadius: 10)
                                 .fill(note.duration == dur
-                                      ? Color.accentColor.opacity(0.22) : Color.clear))
+                                      ? accent.opacity(0.22) : Color.clear))
                         .overlay(
                             RoundedRectangle(cornerRadius: 10)
-                                .stroke(note.duration == dur ? Color.accentColor : .clear,
+                                .stroke(note.duration == dur ? accent : .clear,
                                         lineWidth: 2))
                         .foregroundColor(.primary)
                 }
@@ -799,9 +807,9 @@ private struct NoteEditorPopover: View {
                 Text("\u{2022}")
                     .font(.system(size: 34, weight: .black))
                     .frame(width: 36, height: 46)
-                    .foregroundColor(note.dotted ? .white : .accentColor)
+                    .foregroundColor(note.dotted ? InkPalette.onAccent(ink) : accent)
                     .background(RoundedRectangle(cornerRadius: 10)
-                        .fill(note.dotted ? Color.accentColor : Color.accentColor.opacity(0.12)))
+                        .fill(note.dotted ? accent : accent.opacity(0.12)))
             }
             .accessibilityLabel("점음표")
             .accessibilityAddTraits(note.dotted ? .isSelected : [])
@@ -812,8 +820,8 @@ private struct NoteEditorPopover: View {
                 Image(systemName: "trash.fill")
                     .font(.system(size: 18))
                     .frame(width: 42, height: 46)
-                    .foregroundColor(.red)
-                    .background(RoundedRectangle(cornerRadius: 10).fill(Color.red.opacity(0.12)))
+                    .foregroundColor(ink ? InkPalette.ink : .red)
+                    .background(RoundedRectangle(cornerRadius: 10).fill((ink ? InkPalette.ink : Color.red).opacity(0.12)))
             }
             .accessibilityLabel("삭제")
         }
@@ -821,7 +829,7 @@ private struct NoteEditorPopover: View {
         .padding(.vertical, 6)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
         .overlay(RoundedRectangle(cornerRadius: 16).stroke(.black.opacity(0.08), lineWidth: 1))
-        .shadow(color: .black.opacity(0.22), radius: 12, y: 5)
+        .shadow(color: .black.opacity(ink ? 0 : 0.22), radius: 12, y: 5)
     }
 
     private func accidentalButton(_ symbol: String, semitones: Int) -> some View {
@@ -829,9 +837,9 @@ private struct NoteEditorPopover: View {
             Text(symbol)
                 .font(.system(size: 24, weight: .semibold))
                 .frame(width: 38, height: 46)
-                .foregroundColor(.accentColor)
+                .foregroundColor(accent)
                 .background(RoundedRectangle(cornerRadius: 10)
-                    .fill(Color.accentColor.opacity(0.12)))
+                    .fill(accent.opacity(0.12)))
         }
     }
 }
@@ -846,8 +854,10 @@ private struct GhostPreview: View {
     let rightEdge: CGFloat
     let layout: StaffLayout
     let radius: CGFloat
+    var ink = false
 
     var body: some View {
+        let accent = InkPalette.accent(ink)
         ZStack {
             // Full-width guide line at the chosen pitch — readable even where
             // the finger covers the staff.
@@ -855,7 +865,7 @@ private struct GhostPreview: View {
                 p.move(to: CGPoint(x: leftEdge, y: pitchY))
                 p.addLine(to: CGPoint(x: rightEdge, y: pitchY))
             }
-            .stroke(Color.accentColor.opacity(0.5),
+            .stroke(accent.opacity(0.5),
                     style: StrokeStyle(lineWidth: 1.5, dash: [6, 4]))
 
             // Ledger lines at the landing spot for out-of-staff pitches.
@@ -864,14 +874,14 @@ private struct GhostPreview: View {
                     var path = Path()
                     path.move(to: CGPoint(x: landingX - radius - 6, y: ly))
                     path.addLine(to: CGPoint(x: landingX + radius + 6, y: ly))
-                    ctx.stroke(path, with: .color(.accentColor.opacity(0.6)), lineWidth: 1)
+                    ctx.stroke(path, with: .color(accent.opacity(0.6)), lineWidth: 1)
                 }
             }
 
             // Ghost notehead where the note will actually be placed.
             Ellipse()
-                .fill(Color.accentColor.opacity(0.45))
-                .overlay(Ellipse().stroke(Color.accentColor, lineWidth: 1.8))
+                .fill(accent.opacity(0.45))
+                .overlay(Ellipse().stroke(accent, lineWidth: 1.8))
                 .frame(width: radius * 2.4, height: radius * 1.9)
                 .rotationEffect(.degrees(-20))
                 .position(x: landingX, y: pitchY)
@@ -881,9 +891,9 @@ private struct GhostPreview: View {
                 .font(.subheadline.weight(.bold))
                 .monospacedDigit()
                 .padding(.horizontal, 9).padding(.vertical, 4)
-                .background(Capsule().fill(Color.accentColor))
-                .foregroundColor(.white)
-                .shadow(color: .black.opacity(0.2), radius: 2, y: 1)
+                .background(Capsule().fill(accent))
+                .foregroundColor(InkPalette.onAccent(ink))
+                .shadow(color: .black.opacity(ink ? 0 : 0.2), radius: 2, y: 1)
                 .position(x: landingX, y: pitchY - 30)
         }
         .allowsHitTesting(false)
@@ -909,6 +919,8 @@ private struct NoteGlyph: View {
     /// The score's key signature, so accidentals already implied by the key
     /// are left off and only deviations (incl. naturals) are drawn.
     var keySignature: Int = 0
+    /// 새 디자인: 주황은 지금 울리는 음뿐. 고른 음 · 확인할 음은 먹색 고리로 알린다.
+    var ink = false
 
     @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor
 
@@ -934,7 +946,7 @@ private struct NoteGlyph: View {
             // Fixing cursor: a soft band down the staff behind the note.
             if isCursor {
                 RoundedRectangle(cornerRadius: radius)
-                    .fill(Color.accentColor.opacity(0.14))
+                    .fill(InkPalette.accent(ink).opacity(0.14))
                     .frame(width: radius * 4.4, height: layout.lineSpacing * 7)
                     .position(x: x, y: midY)
             }
@@ -1024,7 +1036,7 @@ private struct NoteGlyph: View {
             // Unsure: a dashed ring asking to be checked (shape, not just color).
             if isUnsure && !(isSelected || isActive) {
                 Circle()
-                    .stroke(Color.orange, style: StrokeStyle(lineWidth: 2, dash: [3, 3]))
+                    .stroke(ink ? InkPalette.ink : Color.orange, style: StrokeStyle(lineWidth: 2, dash: [3, 3]))
                     .frame(width: radius * 3.4, height: radius * 3.4)
                     .position(x: x, y: note.isRest ? midY : y)
             }
@@ -1032,7 +1044,7 @@ private struct NoteGlyph: View {
             // Selection ring / active highlight.
             if isSelected || isActive {
                 Circle()
-                    .stroke(isActive ? Color.orange : Color.blue,
+                    .stroke(isActive ? (ink ? InkPalette.sound : Color.orange) : (ink ? InkPalette.ink : Color.blue),
                             lineWidth: isActive ? 3 : 2)
                     .frame(width: radius * 3.4, height: radius * 3.4)
                     .position(x: x, y: note.isRest ? midY : y)
@@ -1086,7 +1098,8 @@ private struct NoteGlyph: View {
     }
 
     private var color: Color {
-        isActive ? .orange : (isSelected ? .blue : noteLayerColor(note.layer))
+        if ink { return isActive ? InkPalette.sound : noteLayerColor(note.layer) }
+        return isActive ? .orange : (isSelected ? .blue : noteLayerColor(note.layer))
     }
 
     @ViewBuilder

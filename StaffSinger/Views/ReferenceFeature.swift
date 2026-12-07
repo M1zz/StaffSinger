@@ -925,7 +925,7 @@ struct ReferenceOverlay: View {
             // Pin the photo down so the staff under it takes the touches.
             Button { pinned.toggle() } label: {
                 Image(systemName: pinned ? "pin.fill" : "pin")
-                    .foregroundColor(pinned ? .accentColor : .secondary)
+                    .foregroundStyle(pinned ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
             }
             .accessibilityLabel("사진 고정")
             .accessibilityAddTraits(pinned ? .isSelected : [])

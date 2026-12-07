@@ -17,6 +17,8 @@ import LeeoKit
 
 extension StaffSingerSpec {
     static var roadmap: [LeeoRoadmapItem] {[
+        // 새 디자인 미리 써 보기 (기본 꺼짐). 모두에게 낼 때 이 줄을 .shipped 로 바꾸고 옛 화면 갈래를 지운다 (→ Views/InkEditor.swift).
+        .newDesign(),
         // MARK: 다음에 만들어요
         .init(id: "fix.easy", status: .shipped("1.0.5"),
               title: NSLocalizedString("더 쉬운 음표 고치기", comment: "Roadmap item: easier note fixing"),

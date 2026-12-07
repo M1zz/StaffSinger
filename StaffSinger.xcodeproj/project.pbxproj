@@ -13,6 +13,7 @@
 		25B45BB1FBB2A355CB064A1C /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = C391A6B0FA94D5396275FF6B /* LeeoKit */; };
 		32AE530FA26B5FBB53BB215B /* ProPaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB6A293304F651719B204711 /* ProPaywallView.swift */; };
 		3CBC744552774528A3094A23 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81FAA96257E3497D8DCC2EA2 /* ContentView.swift */; };
+		A1C0DE00000000000000B001 /* InkEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE00000000000000F001 /* InkEditor.swift */; };
 		50B721CFE3093E02A117797E /* StaffSingerPro.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BFCC4A2575BF502756F183E /* StaffSingerPro.swift */; };
 		561A9A9C233448E19B4A010A /* TransportBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 252173120F724CAEA34F22A7 /* TransportBar.swift */; };
 		5A1D0C0DE1F0A1B2C3D4E5F7 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5A1D0C0DE1F0A1B2C3D4E5F6 /* InfoPlist.xcstrings */; };
@@ -69,6 +70,7 @@
 		651F8936FF05DB3076E10CA1 /* ProAccessTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ProAccessTests.swift; sourceTree = "<group>"; };
 		808BF62CF65F4AAB80582C9D /* EditorToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorToolbar.swift; sourceTree = "<group>"; };
 		81FAA96257E3497D8DCC2EA2 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A1C0DE00000000000000F001 /* InkEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InkEditor.swift; sourceTree = "<group>"; };
 		8BFCC4A2575BF502756F183E /* StaffSingerPro.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StaffSingerPro.swift; sourceTree = "<group>"; };
 		93642FFEB616429FAD364790 /* MusicModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicModels.swift; sourceTree = "<group>"; };
 		9757B6EED245035218E49DF7 /* StaffSingerRoadmap.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StaffSingerRoadmap.swift; sourceTree = "<group>"; };
@@ -215,6 +217,7 @@
 			isa = PBXGroup;
 			children = (
 				81FAA96257E3497D8DCC2EA2 /* ContentView.swift */,
+				A1C0DE00000000000000F001 /* InkEditor.swift */,
 				808BF62CF65F4AAB80582C9D /* EditorToolbar.swift */,
 				AA11BB22CC33DD44EE55F002 /* PianoKeyboard.swift */,
 				F1000000000000000000A003 /* HumButton.swift */,
@@ -361,6 +364,7 @@
 			files = (
 				9DBE349BC29147B7BFBEB84B /* StaffSingerApp.swift in Sources */,
 				3CBC744552774528A3094A23 /* ContentView.swift in Sources */,
+				A1C0DE00000000000000B001 /* InkEditor.swift in Sources */,
 				014ED030B67F40BFA77E987C /* EditorToolbar.swift in Sources */,
 				AA11BB22CC33DD44EE55F001 /* PianoKeyboard.swift in Sources */,
 				F1000000000000000000A004 /* HumButton.swift in Sources */,
