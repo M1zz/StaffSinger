@@ -23,6 +23,8 @@ struct StaffSingerApp: App {
                 .leeoSatisfactionCheck(StaffSingerSpec.self)
                 // 개발자가 보낸 의견에 답장하면, 앱이 앞으로 올 때 답장을 시트로 보여 준다 (LeeoKit).
                 .leeoFeedbackReplyNotice(StaffSingerSpec.self)
+                // 감사 · 축하, 그리고 두 번째 실행부터 Siri 에게 할 말을 한 번 알린다 (LeeoKit).
+                .leeoCelebrations(appName: StaffSingerSpec.displayName)
                 // App Store 이벤트 링크(<번들 ID>://paywall)로 열리면 요금제를 띄운다 (LeeoKit).
                 .leeoPaywallLink { ProPaywallView() }
                 .task { await StaffSingerTip.tipJar.startStandalone() }
