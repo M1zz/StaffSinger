@@ -1,5 +1,182 @@
 # 릴리즈 노트
 
+## 2026.49.1
+
+### 앱스토어 (한국어)
+
+처음 열면 악보 쓰는 법을 차근차근 알려 줘요
+Siri에게 계이름을 말하면 악보로 들려줘요
+메트로놈은 꺼진 채로 조용히 시작해요
+계이름 받아쓰기가 더 안정적이에요
+
+### App Store (Arabic, ar)
+
+جولة قصيرة تعلّمك الكتابة عند أول فتح
+قل أسماء النغمات لـ Siri لتسمعها مدوّنة
+يبدأ المترونوم متوقفًا وبهدوء
+إملاء النغمات صار أكثر ثباتًا
+
+### App Store (English)
+
+A quick first-run guide shows you around
+Tell Siri the notes and hear them played
+The metronome now starts switched off
+Note dictation is more reliable
+
+### App Store (en-GB)
+
+A quick first-run guide shows you around
+Tell Siri the notes and hear them played
+The metronome now starts switched off
+Note dictation is more reliable
+
+### App Store (zh-Hans)
+
+首次打开会一步步教你写谱
+对 Siri 说出唱名，就能写成乐谱并播放
+节拍器默认关闭，安静开始
+唱名听写更稳定
+
+### App Store (zh-Hant)
+
+第一次打開會一步步教你寫譜
+對 Siri 說出唱名，就能寫成樂譜並播放
+節拍器預設關閉，安靜開始
+唱名聽寫更穩定
+
+### App Store (Japanese, ja)
+
+初回起動時に楽譜の書き方を案内します
+Siriに階名を伝えると楽譜にして再生します
+メトロノームはオフの状態で始まります
+階名の聞き取り入力が安定しました
+
+### App Store (Russian, ru)
+
+Краткое обучение при первом запуске
+Назовите ноты Siri и услышьте мелодию
+Метроном теперь изначально выключен
+Диктовка нот стала надёжнее
+
+### App Store (Spanish, es)
+
+Una guía inicial te enseña a escribir
+Dile las notas a Siri y escúchalas
+El metrónomo ahora empieza apagado
+El dictado de notas es más estable
+
+### App Store (German, de)
+
+Kurze Einführung beim ersten Start
+Sag Siri die Notennamen und hör zu
+Das Metronom startet jetzt ausgeschaltet
+Das Notendiktat läuft zuverlässiger
+
+### App Store (French, fr)
+
+Petit guide au premier lancement
+Dictez les notes à Siri et écoutez-les
+Le métronome démarre désormais éteint
+La dictée de notes est plus fiable
+
+### App Store (Italian, it)
+
+Una guida iniziale ti aiuta a scrivere
+Di’ le note a Siri e ascoltale subito
+Il metronomo ora parte spento
+Il dettato delle note è più stabile
+
+### App Store (pt-BR)
+
+Um guia inicial ensina a escrever notas
+Diga as notas à Siri e ouça a melodia
+O metrônomo agora começa desligado
+O ditado de notas está mais estável
+
+### App Store (Thai, th)
+
+เปิดครั้งแรกมีคำแนะนำเขียนโน้ตทีละขั้น
+บอกชื่อโน้ตกับ Siri แล้วฟังเสียงได้เลย
+เมโทรนอมเริ่มต้นแบบปิดไว้
+การป้อนโน้ตด้วยเสียงเสถียรขึ้น
+
+### App Store (Vietnamese, vi)
+
+Lần đầu mở có hướng dẫn viết nốt
+Đọc tên nốt cho Siri và nghe lại ngay
+Máy đếm nhịp giờ mặc định tắt
+Nhập nốt bằng giọng nói ổn định hơn
+
+### App Store (Czech, cs)
+
+Při prvním spuštění vás provede úvod
+Řekněte Siri názvy not a poslechněte si
+Metronom je teď na začátku vypnutý
+Diktování not je spolehlivější
+
+### App Store (Danish, da)
+
+En kort guide hjælper dig første gang
+Sig nodenavne til Siri, og hør dem
+Metronomen starter nu slukket
+Nodediktering er blevet mere stabil
+
+### App Store (Greek, el)
+
+Σύντομος οδηγός στο πρώτο άνοιγμα
+Πες τις νότες στο Siri και άκουσέ τες
+Ο μετρονόμος ξεκινά πλέον κλειστός
+Η υπαγόρευση νοτών είναι πιο σταθερή
+
+### App Store (Finnish, fi)
+
+Lyhyt opastus auttaa alkuun
+Sano nuottien nimet Sirille ja kuuntele
+Metronomi on nyt aluksi pois päältä
+Nuottien sanelu toimii vakaammin
+
+### App Store (Indonesian, id)
+
+Panduan singkat saat pertama kali dibuka
+Sebutkan nama not ke Siri lalu dengarkan
+Metronom kini mulai dalam keadaan mati
+Dikte not kini lebih stabil
+
+### App Store (Norwegian, nb)
+
+En kort guide hjelper deg første gang
+Si notenavn til Siri og hør dem spilt
+Metronomen starter nå avslått
+Notediktering er blitt mer stabil
+
+### App Store (Dutch, nl)
+
+Korte uitleg bij de eerste start
+Zeg nootnamen tegen Siri en luister
+De metronoom staat nu standaard uit
+Noten dicteren werkt betrouwbaarder
+
+### App Store (Polish, pl)
+
+Krótki samouczek na dobry początek
+Podaj Siri nazwy nut i posłuchaj melodii
+Metronom jest teraz domyślnie wyłączony
+Dyktowanie nut działa stabilniej
+
+### App Store (Swedish, sv)
+
+En kort guide hjälper dig första gången
+Säg notnamn till Siri och hör dem spelas
+Metronomen startar nu avstängd
+Notdiktering fungerar stabilare
+
+### App Store (Turkish, tr)
+
+İlk açılışta kısa bir rehber karşılar
+Nota adlarını Siri’ye söyle, hemen dinle
+Metronom artık kapalı başlıyor
+Nota dikte etme daha kararlı
+
 ## 1.0.9
 
 ### 앱스토어 (한국어, ko)
