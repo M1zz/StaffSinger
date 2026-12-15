@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-15",
+  "commit": "32e4574",
+  "verdict": "fail",
+  "passed": 27,
+  "failed": 13,
+  "bugs": [
+    {"id": "persist-all-lost", "title": "앱을 다시 켜면 악보와 설정(템포·제목·음자리표·조표)이 모두 사라짐", "severity": "high", "locale": "ko", "test": "StaffSingerUITests/QAPersistenceTests"},
+    {"id": "pro-card-no-paywall", "title": "설정의 초견 Pro 카드를 눌러도 구독 화면이 뜨지 않음", "severity": "high", "locale": "ko", "test": "StaffSingerUITests/QAButtonTests/testProCardOpensPaywall"},
+    {"id": "onboarding-vanishes-on-play", "title": "첫 안내 1단계에서 재생을 누르면 2·3단계 없이 첫 안내가 닫힘", "severity": "medium", "locale": "ko", "test": "StaffSingerUITests/QAAOnboardingTests/testOnboardingWalkthrough"},
+    {"id": "notetool-covers-staff", "title": "음표 도구 패널이 오선을 가리고, 오선을 누르면 음표 대신 도구가 닫힘", "severity": "medium", "locale": "ko", "test": "StaffSingerUITests/QACoreTests/testStaffTapAddsNote"},
+    {"id": "timesig-duplicate", "title": "박자표 선택지에 2/4·3/4 가 두 번씩 있음", "severity": "low", "locale": "ko", "test": "StaffSingerUITests/QACoreTests/testTimeSignatureChoicesAreDistinct"},
+    {"id": "siri-tip-particle", "title": "단축어 안내 문구 '초견로 악보 찍어줘' 조사 오류", "severity": "low", "locale": "ko", "test": ""}
+  ],
+  "notChecked": [
+    "재생·메트로놈·건반 소리가 실제로 나는지",
+    "재생 중 지금 울리는 음표 색 표시",
+    "계이름 받아쓰기·흥얼거리기 실제 음성 인식(마이크 필요)",
+    "카메라 촬영·참고 사진 띄우기·사진 자동 채보",
+    "Pro 구독 결제·구매 복원(결제 확정은 누르지 않음)",
+    "Siri·단축어로 부르기",
+    "외부 링크(낫마템포)·전체 지우기",
+    "ko·en-US 밖의 23개 언어(ar 오른쪽→왼쪽 배치 포함)",
+    "iPad·세로 화면"
+  ],
+  "suspects": [
+    {"id": "duration-edits-previous-note", "title": "음 길이 단추가 방금 넣은(골라진) 음의 길이까지 바꿈", "severity": "low", "locale": "ko", "test": "StaffSingerUITests/QACoreTests/testDurationButtonDoesNotChangePreviousNote"},
+    {"id": "key-name-mixed", "title": "조표 이름이 '다장조' 와 'G ♯1' 꼴로 섞여 나옴", "severity": "low", "locale": "ko", "test": "StaffSingerUITests/QACoreTests/testKeySignatureChanges"}
+  ],
+  "device": "iPhone 16 Plus (실기기, POS-KJ29XWKT6H)",
+  "locales": ["ko", "en-US"],
+  "failures": [
+    {"feature": "처음 쓰는 사람 안내", "what": "1단계에서 재생을 눌렀더니 2·3단계를 보여 주지 않고 안내가 통째로 닫혔다", "test": "StaffSingerUITests/QAAOnboardingTests/testOnboardingWalkthrough", "locale": "ko"},
+    {"feature": "Pro 구독", "what": "설정에서 초견 Pro 를 눌렀는데 10초가 지나도 구독 화면이 뜨지 않았다", "test": "StaffSingerUITests/QAButtonTests/testProCardOpensPaywall", "locale": "ko"},
+    {"feature": "음 길이 고르기", "what": "4분음표로 넣은 C4 뒤에 2분음표를 고르고 E4 를 넣었더니 C4 도 2분음표로 바뀌었다(설계 확인 필요)", "test": "StaffSingerUITests/QACoreTests/testDurationButtonDoesNotChangePreviousNote", "locale": "ko"},
+    {"feature": "오선을 눌러 음표 넣기", "what": "음표 도구를 연 채 오선 가운데 줄을 길게 눌렀더니 음표 대신 도구가 닫혔다", "test": "StaffSingerUITests/QACoreTests/testStaffMiddleLinePressAddsNote", "locale": "ko"},
+    {"feature": "오선을 눌러 음표 넣기", "what": "음표 도구를 연 채 오선 아래쪽 줄을 길게 눌렀더니 음표가 들어가지 않았다", "test": "StaffSingerUITests/QACoreTests/testStaffTapAddsNote", "locale": "ko"},
+    {"feature": "박자표 고르기", "what": "설정의 박자표 선택지가 4/4 3/4 2/4 6/8 2/4 3/4 로 두 개가 겹친다", "test": "StaffSingerUITests/QACoreTests/testTimeSignatureChoicesAreDistinct", "locale": "ko"},
+    {"feature": "악보 저장", "what": "음표 3개를 넣고 앱을 껐다 켰더니 악보가 비어 있었다", "test": "StaffSingerUITests/QAPersistenceTests/testNotesSurviveRelaunch", "locale": "ko"},
+    {"feature": "악보 저장", "what": "음표를 넣고 홈으로 나갔다가 앱을 끄고 다시 켰더니 악보가 비어 있었다", "test": "StaffSingerUITests/QAPersistenceTests/testNotesSurviveBackgroundThenKill", "locale": "ko"},
+    {"feature": "악보 저장", "what": "음표를 넣고 시험용 인자 없이 평범하게 다시 켰더니 악보가 비어 있었다", "test": "StaffSingerUITests/QAPersistenceTests/testNotesSurvivePlainRelaunch", "locale": "ko"},
+    {"feature": "악보 저장", "what": "두 음 중 하나를 지우고 다시 켰더니 남은 한 음까지 사라졌다", "test": "StaffSingerUITests/QAPersistenceTests/testDeletionSurvivesRelaunch", "locale": "ko"},
+    {"feature": "템포 설정", "what": "템포를 179 BPM 으로 바꾸고 다시 켰더니 90 BPM 으로 돌아갔다", "test": "StaffSingerUITests/QAPersistenceTests/testTempoSurvivesRelaunch", "locale": "ko"},
+    {"feature": "악보 제목", "what": "제목을 '큐에이 연습곡' 으로 바꾸고 다시 켰더니 '새 악보' 로 돌아갔다", "test": "StaffSingerUITests/QAPersistenceTests/testTitleSurvivesRelaunch", "locale": "ko"},
+    {"feature": "음자리표·조표", "what": "가온음자리표 · 사장조로 바꾸고 다시 켰더니 높은음자리표 · 다장조로 돌아갔다", "test": "StaffSingerUITests/QAPersistenceTests/testClefAndKeySurviveRelaunch", "locale": "ko"}
+  ]
+}
