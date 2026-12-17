@@ -314,8 +314,10 @@ struct ProGraduationSheet: View {
 
 // MARK: - 설정의 Pro 줄
 
-/// 설정 ▸ 초견 Pro. 무료면 페이월로, 구독 중이면 구독 관리와 '평생으로 바꾸기', 복원은 늘.
-struct ProSettingsSection: View {
+/// 설정 맨 위 '요금제와 응원' 칸. 초견 Pro 줄(무료면 페이월로, 구독 중이면 구독 관리와 '평생으로 바꾸기'),
+/// 그 아래 응원 · 선물(`support`), 복원은 늘 칸 끝에.
+struct ProSettingsSection<Support: View>: View {
+    @ViewBuilder var support: Support
     @State private var pro = ProAccess.shared
     @State private var showPaywall = false
     @State private var showGraduation = false
@@ -349,6 +351,7 @@ struct ProSettingsSection: View {
                 // 페이월 전에 설치한 사람 · 가족 공유로 받은 사람.
                 Label("초견 Pro 사용 중", systemImage: "checkmark.seal.fill")
             }
+            support
             Button {
                 Task {
                     await pro.restore()
@@ -358,6 +361,8 @@ struct ProSettingsSection: View {
                 Label("구매 복원", systemImage: "arrow.clockwise")
             }
             .disabled(pro.isWorking)
+        } header: {
+            Text(LeeoTipText.planSection)
         } footer: {
             if let restoreMessage { Text(restoreMessage) }
         }

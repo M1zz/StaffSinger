@@ -157,8 +157,13 @@ struct SettingsForm: View {
 
     var body: some View {
             Form {
-                // 맨 위: 초견 Pro(인앱 결제) · 구매 복원. 설정을 열면 바로 보인다.
-                ProSettingsSection()
+                // 맨 위: 요금제와 응원. 초견 Pro(인앱 결제) · 응원 · 선물 · 구매 복원. 설정을 열면 바로 보인다.
+                ProSettingsSection {
+                    LeeoTipJarLink<StaffSingerSpec>(tipJar: StaffSingerTip.tipJar)
+                    if let first = ProAccess.shared.store.gifts.first, let last = ProAccess.shared.store.gifts.last {
+                        GiftLink(first: first, last: last, gifts: ProAccess.shared.store.gifts)
+                    }
+                }
 
                 Section("템포") {
                     HStack {
@@ -243,10 +248,6 @@ struct SettingsForm: View {
                         Label(LeeoRoadmapText.entry, systemImage: "calendar")
                     }
                     LeeoShareAppLink<StaffSingerSpec>()
-                    LeeoTipJarLink<StaffSingerSpec>(tipJar: StaffSingerTip.tipJar)
-                    if let first = ProAccess.shared.store.gifts.first, let last = ProAccess.shared.store.gifts.last {
-                        GiftLink(first: first, last: last, gifts: ProAccess.shared.store.gifts)
-                    }
                 }
             }
             .sheet(isPresented: $showRoadmap) { RoadmapScreen() }
