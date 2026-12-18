@@ -676,7 +676,7 @@ struct ContentView: View {
             Label(onUnsure ? String(localized: "맞아요") : String(localized: "확인할 음 \(count)개", locale: .app),
                   systemImage: onUnsure ? "checkmark" : "questionmark.circle")
                 .font(.subheadline.weight(.semibold))
-                .foregroundColor(.orange)
+                .foregroundColor(Color("OrangeText"))
                 .padding(.horizontal, 14)
                 .frame(height: 40)
                 .background(.ultraThinMaterial, in: Capsule())

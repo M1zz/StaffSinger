@@ -47,7 +47,7 @@ struct ProPaywallView: View {
                     if let message = pro.failureMessage, !pro.products.isEmpty {
                         Label(message, systemImage: "exclamationmark.triangle")
                             .font(.body)
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(Color("OrangeText"))
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     legal
