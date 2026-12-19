@@ -41,7 +41,7 @@ extension StaffSingerSpec {
         .init(id: "siri-ai", status: .planned,
               title: NSLocalizedString("앱 이름 없이 Siri에게", comment: "Roadmap item: Siri without saying the app name"),
               detail: NSLocalizedString("Siri에게 앱 이름을 말하지 않아도 악보를 찍고, 들려주고, 계이름으로 받아 적어요.", comment: "Roadmap item detail: Siri without saying the app name")),
-        .init(id: "autosave", status: .planned,
+        .init(id: "autosave", status: .building,
               title: NSLocalizedString("쓰던 악보 이어서 쓰기", comment: "Roadmap item: keep the score you were writing"),
               detail: NSLocalizedString("앱이 꺼졌다 다시 열려도 쓰던 악보가 그대로 남아 있어요.", comment: "Roadmap item detail: keep the score")),
         .init(id: "backup", status: .planned,

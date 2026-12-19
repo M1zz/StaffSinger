@@ -9,18 +9,17 @@
 
 import Foundation
 import Combine
+import OSLog
 import LeeoKit
 
 @MainActor
 final class ScoreViewModel: ObservableObject {
 
-    /// New scores open in the clef the user last chose (asked once on first
-    /// launch) — a cellist shouldn't have to switch to bass clef every time.
-    @Published var score: Score = {
-        var s = Score()
-        s.clef = ScoreViewModel.savedClef ?? .treble
-        return s
-    }()
+    /// The one score the app holds. Every change is written to `file`, so it
+    /// comes back — notes, tempo, title, key and all — however the app was closed.
+    @Published var score: Score {
+        didSet { save() }
+    }
 
     // Current editing tools. The duration & dot persist across launches so the
     // editor reopens with whatever the user set last, instead of resetting to a
@@ -110,8 +109,56 @@ final class ScoreViewModel: ObservableObject {
         canUndo = !history.isEmpty
     }
 
-    init(audio: AudioEngine) {
+    /// `file` is where the score is kept between launches; nil keeps it in memory only.
+    init(audio: AudioEngine, file: URL? = nil) {
         self.audio = audio
+        self.file = file
+        if let file, let data = try? Data(contentsOf: file),
+           let saved = try? JSONDecoder().decode(Score.self, from: data) {
+            score = saved
+        } else {
+            // New scores open in the clef the user last chose (asked once on first
+            // launch) — a cellist shouldn't have to switch to bass clef every time.
+            var fresh = Score()
+            fresh.clef = Self.savedClef ?? .treble
+            score = fresh
+        }
+    }
+
+    // MARK: - Keeping the score
+
+    /// The app's own score file. Application Support is also what LeeoVault backs up.
+    static let scoreFile = URL.applicationSupportDirectory.appending(path: "score.json")
+
+    private let file: URL?
+    private static let log = Logger(subsystem: "com.devkoan.StaffSinger", category: "score")
+
+    private func save() {
+        guard let file else { return }
+        var kept = score
+        kept.notes.removeAll { sampleIDs.contains($0.id) }
+        do {
+            try FileManager.default.createDirectory(at: file.deletingLastPathComponent(),
+                                                    withIntermediateDirectories: true)
+            try JSONEncoder().encode(kept).write(to: file, options: .atomic)
+        } catch {
+            Self.log.error("Score save failed: \(error)")
+        }
+    }
+
+    /// The onboarding's example tune: shown and played like a score, never kept.
+    private var sampleIDs: Set<UUID> = []
+
+    func showSample(_ notes: [ScoreNote]) {
+        sampleIDs = Set(notes.map(\.id))
+        score.notes = notes
+    }
+
+    func removeSample() {
+        guard !sampleIDs.isEmpty else { return }
+        stop()
+        score.notes.removeAll { sampleIDs.contains($0.id) }
+        sampleIDs = []
     }
 
     // MARK: - Derived

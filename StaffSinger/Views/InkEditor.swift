@@ -492,8 +492,6 @@ struct ScoreSettingsPopover: View {
     @ObservedObject var vm: ScoreViewModel
     @ObservedObject var audio: AudioEngine
 
-    private let signatures: [(Int, Int)] = [(4, 4), (3, 4), (2, 4), (6, 8), (2, 2), (3, 8)]
-
     var body: some View {
         Form {
             Section {
@@ -513,8 +511,8 @@ struct ScoreSettingsPopover: View {
                         let parts = picked.split(separator: "/").compactMap { Int($0) }
                         if parts.count == 2 { vm.setTimeSignature(beats: parts[0], unit: parts[1]) }
                     })) {
-                    ForEach(signatures, id: \.0.hashValue) { sig in
-                        Text(verbatim: "\(sig.0)/\(sig.1)").tag("\(sig.0)/\(sig.1)")
+                    ForEach(Score.timeSignatures, id: \.self) { sig in
+                        Text(verbatim: sig).tag(sig)
                     }
                 }
                 Picker("조표", selection: Binding(

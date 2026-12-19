@@ -1,0 +1,43 @@
+import XCTest
+
+/// 한 번 깨졌던 흐름: 설정의 Pro 줄이 요금제를 열고, 음표 도구를 연 채 오선에 음을 넣을 수 있다.
+final class EditorFlowTests: XCTestCase {
+    private var app: XCUIApplication!
+
+    override func setUp() {
+        continueAfterFailure = false
+        XCUIDevice.shared.orientation = .landscapeRight
+        app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR", "-hasSeenOnboarding", "YES"]
+        app.launch()
+        // 켤 때 뜨는 Siri 안내가 있으면 닫는다
+        let tip = app.buttons.matching(identifier: "xmark").firstMatch
+        if tip.waitForExistence(timeout: 3), tip.isHittable { tip.tap() }
+    }
+
+    func testProRowOpensPaywall() {
+        app.buttons["설정"].tap()
+        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH '초견 Pro'")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        row.tap()
+        XCTAssertTrue(app.buttons["나중에"].waitForExistence(timeout: 5), "Pro 줄을 눌렀는데 요금제가 안 열린다")
+    }
+
+    func testStaffTakesNotesWhileNoteToolsAreOpen() {
+        let notes = app.buttons.matching(NSPredicate(format: "label MATCHES %@", "^[A-G]( 샵| 플랫)? [0-9], .*"))
+        app.buttons["건반"].tap()
+        let delete = app.buttons["마지막 음 지우기"]
+        XCTAssertTrue(delete.waitForExistence(timeout: 5))
+        while delete.isEnabled { delete.tap() }
+        app.buttons["건반"].tap()
+
+        app.buttons["음표 도구"].tap()
+        XCTAssertTrue(app.buttons["쉼표 모드"].waitForExistence(timeout: 5))
+        sleep(1)
+        let clef = app.buttons.matching(NSPredicate(format: "label ENDSWITH '음자리표'")).firstMatch.frame
+        app.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: clef.maxX + 150, dy: clef.midY)).press(forDuration: 0.8)
+        XCTAssertTrue(notes.firstMatch.waitForExistence(timeout: 3), "오선을 눌렀는데 음이 안 들어간다")
+        XCTAssertTrue(app.buttons["쉼표 모드"].exists, "음을 넣었는데 음표 도구가 닫혔다")
+    }
+}

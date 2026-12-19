@@ -361,13 +361,14 @@ struct ProSettingsSection<Support: View>: View {
                 Label("구매 복원", systemImage: "arrow.clockwise")
             }
             .disabled(pro.isWorking)
+            // 시트는 늘 서 있는 이 한 줄에 단다. Section 에 달면 줄마다 하나씩 붙어, 눌러도 아무것도 뜨지 않았다.
+            .sheet(isPresented: $showPaywall) { ProPaywallView() }
+            .sheet(isPresented: $showGraduation) { ProGraduationSheet() }
+            .manageSubscriptionsSheet(isPresented: $showManage)
         } header: {
             Text(LeeoTipText.planSection)
         } footer: {
             if let restoreMessage { Text(restoreMessage) }
         }
-        .sheet(isPresented: $showPaywall) { ProPaywallView() }
-        .sheet(isPresented: $showGraduation) { ProGraduationSheet() }
-        .manageSubscriptionsSheet(isPresented: $showManage)
     }
 }

@@ -71,13 +71,15 @@ struct ContentView: View {
     }
     /// Bottom space the piano + its note-value strip occupy (used to lift the staff).
     private let keyboardAreaHeight: CGFloat = 196
+    /// 음표 도구 패널의 높이. 그만큼 오선을 올려, 도구를 연 채 오선을 눌러 음을 넣을 수 있게 한다.
+    @State private var editorPanelHeight: CGFloat = 0
 
     init() {
         // Create one engine and share it between the view and the view model
         // so playback toggles and the score editor act on the same object.
         let engine = AudioEngine()
         _audio = StateObject(wrappedValue: engine)
-        _vm = StateObject(wrappedValue: ScoreViewModel(audio: engine))
+        _vm = StateObject(wrappedValue: ScoreViewModel(audio: engine, file: ScoreViewModel.scoreFile))
         _dictation = StateObject(wrappedValue: SolfegeDictation(audio: engine))
         _hum = StateObject(wrappedValue: PitchListener(audio: engine))
     }
@@ -279,13 +281,16 @@ struct ContentView: View {
             // is up we reserve the bottom for it so the staff lifts clear.
             if !fold.isUnfolded {
                 StaffView(vm: vm, audio: audio, hum: hum, showsCursor: pianoUp)
-                    .padding(.bottom, pianoUp ? keyboardAreaHeight : 0)
+                    .padding(.bottom, pianoUp ? keyboardAreaHeight : (showControls ? editorPanelHeight : 0))
+                    // 음표 도구가 열리면 위쪽 단추도 다 서 있다. 올라온 오선이 그 밑에 깔리지 않게.
+                    .padding(.top, showControls && !pianoUp ? 24 : 0)
             }
 
             VStack(spacing: 0) {
                 topBar
                 Spacer(minLength: 0)
-                if let pitch = vm.liveReadout {
+                // 음표 도구가 열려 있으면 그 안내 줄이 음을 보여 준다. 올라온 오선을 가리지 않게.
+                if let pitch = vm.liveReadout, !showControls {
                     positionReadout(pitch)
                         .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
@@ -778,6 +783,7 @@ struct ContentView: View {
             Divider()
             fitsPane { EditorToolbar(vm: vm, audio: audio) }
         }
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { editorPanelHeight = $0 }
         .background(
             Rectangle()
                 .fill(.ultraThinMaterial)
@@ -816,7 +822,11 @@ struct ContentView: View {
 
     private var selectionStrip: some View {
         HStack(spacing: 10) {
-            if let n = vm.selectedNote, !n.isRest {
+            if let pitch = vm.liveReadout {
+                Text(pitch.label)
+                    .font(.title3.bold().monospaced())
+                    .foregroundColor(.accentColor)
+            } else if let n = vm.selectedNote, !n.isRest {
                 Text(n.pitch.label)
                     .font(.title3.bold().monospaced())
                     .foregroundColor(.accentColor)

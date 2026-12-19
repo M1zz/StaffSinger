@@ -20,8 +20,6 @@ struct OnboardingView: View {
     @State private var step = 0
     /// 예시 악보를 한 번이라도 재생했는가 (그때부터 다음으로 갈 수 있다)
     @State private var heard = false
-    /// 예시 악보를 이 안내가 올렸는가 — 그럴 때만 지운다. 이미 악보가 있는 사람 것은 건드리지 않는다.
-    @State private var showsSample = false
     /// VoiceOver 로는 오선을 누를 수 없어(앱 전체와 같이) 건반으로 음을 넣는다.
     @State private var keyboardOctave = 4
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -45,7 +43,10 @@ struct OnboardingView: View {
         }
         .background(Color(.systemBackground).ignoresSafeArea())
         .onAppear(perform: loadSample)
-        .onDisappear { vm.stop() }
+        .onDisappear {
+            vm.stop()
+            vm.removeSample()   // Siri 로 안내가 닫혀도 예시가 내 악보로 남지 않게
+        }
     }
 
     // MARK: - Header (단계 점 · 건너뛰기)
@@ -64,7 +65,7 @@ struct OnboardingView: View {
             Spacer()
             if step < stepCount - 1 {
                 Button("건너뛰기") {
-                    removeSample()
+                    vm.removeSample()
                     onFinish(false)
                 }
             }
@@ -90,7 +91,7 @@ struct OnboardingView: View {
                 } animation: { _ in .easeInOut(duration: 0.7) }
         } actions: {
             primaryButton("다음", enabled: heard) {
-                removeSample()
+                vm.removeSample()
                 go(to: 1)
             }
         }
@@ -102,17 +103,9 @@ struct OnboardingView: View {
             step = 1
             return
         }
-        vm.score.notes = [64, 64, 65, 67, 67, 65, 64, 62].enumerated().map { index, midi in
+        vm.showSample([64, 64, 65, 67, 67, 65, 64, 62].enumerated().map { index, midi in
             ScoreNote(pitch: Pitch(midi: midi), duration: .quarter, beatOffset: Double(index))
-        }
-        showsSample = true
-    }
-
-    private func removeSample() {
-        guard showsSample else { return }
-        vm.stop()
-        vm.score.notes = []
-        showsSample = false
+        })
     }
 
     // MARK: - 2. 음자리표

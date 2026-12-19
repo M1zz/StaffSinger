@@ -138,7 +138,6 @@ struct SettingsForm: View {
     @ObservedObject var vm: ScoreViewModel
     @ObservedObject var audio: AudioEngine
 
-    private let signatures: [(Int, Int)] = [(4,4),(3,4),(2,4),(6,8),(2,2),(3,8)]
     @State private var showRoadmap = false
     @Environment(\.openURL) private var openURL
 
@@ -185,8 +184,8 @@ struct SettingsForm: View {
                                 vm.setTimeSignature(beats: b, unit: u)
                             }
                         })) {
-                        ForEach(signatures, id: \.0.hashValue) { sig in
-                            Text("\(sig.0)/\(sig.1)").tag("\(sig.0)/\(sig.1)")
+                        ForEach(Score.timeSignatures, id: \.self) { sig in
+                            Text(verbatim: sig).tag(sig)
                         }
                     }
                     .pickerStyle(.segmented)

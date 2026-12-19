@@ -292,7 +292,12 @@ struct ScoreNote: Identifiable, Equatable, Codable {
 // MARK: - Score
 
 /// The whole document. Notes are stored as a flat, time-ordered list.
-struct Score: Codable {
+/// Saved between launches (→ ScoreViewModel), so a field added later must be optional
+/// or an older file won't open.
+struct Score: Codable, Equatable {
+    /// The time signatures offered in the settings.
+    static let timeSignatures = ["4/4", "3/4", "2/4", "6/8", "2/2", "3/8"]
+
     var title: String = String(localized: "새 악보")
     /// Beats per minute (quarter note gets the beat).
     var tempo: Double = 90

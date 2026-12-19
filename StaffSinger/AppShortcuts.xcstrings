@@ -72,7 +72,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${applicationName}로 악보 찍어줘"
+            "value" : "${applicationName}으로 악보 찍어줘"
           }
         },
         "nb" : {

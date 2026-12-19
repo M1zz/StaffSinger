@@ -360,6 +360,41 @@ final class EditorBehaviorTests: XCTestCase {
         ScoreViewModel(audio: AudioEngine())
     }
 
+    /// A score and its settings come back after the app is closed and reopened.
+    func testScoreSurvivesReopening() {
+        let file = FileManager.default.temporaryDirectory.appending(path: "\(UUID())/score.json")
+        let vm = ScoreViewModel(audio: AudioEngine(), file: file)
+        vm.addNote(pitch: Pitch(midi: 60))
+        vm.addNote(pitch: Pitch(midi: 64))
+        vm.deleteLast()
+        vm.addNote(pitch: Pitch(midi: 66))
+        vm.setTempo(179)
+        vm.setTimeSignature(beats: 6, unit: 8)
+        vm.setKeySignature(1)
+        vm.score.clef = .alto
+        vm.score.title = "연습곡"
+
+        let reopened = ScoreViewModel(audio: AudioEngine(), file: file)
+        XCTAssertEqual(reopened.score, vm.score)
+        XCTAssertEqual(reopened.score.notes.map(\.pitch.midi), [60, 66])
+    }
+
+    /// The onboarding's example tune never becomes the person's own score.
+    func testOnboardingSampleIsNotKept() {
+        let file = FileManager.default.temporaryDirectory.appending(path: "\(UUID())/score.json")
+        let vm = ScoreViewModel(audio: AudioEngine(), file: file)
+        vm.showSample([ScoreNote(pitch: .middleC, duration: .quarter, beatOffset: 0)])
+        XCTAssertEqual(vm.score.notes.count, 1)
+        XCTAssertTrue(ScoreViewModel(audio: AudioEngine(), file: file).score.notes.isEmpty)
+        vm.removeSample()
+        XCTAssertTrue(vm.score.notes.isEmpty)
+    }
+
+    /// Every time signature on offer is a different one.
+    func testTimeSignatureChoicesAreDistinct() {
+        XCTAssertEqual(Set(Score.timeSignatures).count, Score.timeSignatures.count)
+    }
+
     /// The last-chosen duration & dot should carry over to a freshly created
     /// editor (i.e. persist across launches), not reset to a quarter note.
     func testSelectedDurationPersistsAcrossInstances() {
