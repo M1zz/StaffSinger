@@ -1,5 +1,157 @@
 # 릴리즈 노트
 
+## 2026.52.1
+
+### 앱스토어 (한국어)
+
+오늘의 두 마디를 위젯에서 바로 듣고 맞춰 봐요
+쓰던 악보가 앱을 다시 켜도 그대로 남아요
+더 안정적이고 매끄럽게 다듬었어요
+
+### App Store (ar)
+
+استمع إلى مقياسي اليوم من الأداة
+تبقى نوتتك كما هي عند إعادة فتح التطبيق
+أداء أكثر استقرارًا وسلاسة
+
+### App Store (en)
+
+Play and check today's two bars from a widget
+Your score stays put when you reopen the app
+Smoother and more reliable overall
+
+### App Store (en-GB)
+
+Play and check today's two bars from a widget
+Your score stays put when you reopen the app
+Smoother and more reliable overall
+
+### App Store (zh-Hans)
+
+在小组件里听今天的两小节并核对
+重新打开后，写到一半的乐谱还在
+整体更稳定、更流畅
+
+### App Store (zh-Hant)
+
+在小工具裡聽今天的兩小節並核對
+重新打開後，寫到一半的樂譜還在
+整體更穩定、更流暢
+
+### App Store (ja)
+
+今日の2小節をウィジェットで聴いて確かめられます
+書きかけの楽譜が再起動しても残ります
+全体の安定性と動きを改善しました
+
+### App Store (ru)
+
+Два такта дня можно прослушать прямо в виджете
+Ноты сохраняются после перезапуска
+Приложение стало стабильнее и плавнее
+
+### App Store (es)
+
+Escucha los dos compases del día en el widget
+Tu partitura sigue ahí al reabrir la app
+Más estable y fluida en general
+
+### App Store (de)
+
+Zwei Takte des Tages direkt im Widget anhören
+Deine Noten bleiben beim Neustart erhalten
+Insgesamt stabiler und flüssiger
+
+### App Store (fr)
+
+Écoutez les deux mesures du jour dans le widget
+Votre partition reste là à la réouverture
+Plus stable et plus fluide
+
+### App Store (it)
+
+Ascolta le due battute del giorno dal widget
+Lo spartito resta quando riapri l'app
+Più stabile e fluida in generale
+
+### App Store (pt-BR)
+
+Ouça os dois compassos do dia no widget
+Sua partitura continua lá ao reabrir o app
+Mais estável e fluido no geral
+
+### App Store (th)
+
+ฟังสองห้องเพลงประจำวันได้จากวิดเจ็ต
+โน้ตที่เขียนค้างไว้ยังอยู่เมื่อเปิดแอปใหม่
+ทำงานเสถียรและลื่นไหลขึ้น
+
+### App Store (vi)
+
+Nghe hai ô nhịp hôm nay ngay trên tiện ích
+Bản nhạc đang viết vẫn còn khi mở lại
+Ổn định và mượt mà hơn
+
+### App Store (cs)
+
+Dva takty dne si přehrajete ve widgetu
+Vaše noty zůstanou i po znovuotevření
+Celkově stabilnější a plynulejší
+
+### App Store (da)
+
+Hør dagens to takter i widgetten
+Dine noder er der stadig når du genåbner appen
+Generelt mere stabil og smidig
+
+### App Store (el)
+
+Ακούστε τα δύο μέτρα της ημέρας στο widget
+Η παρτιτούρα σας μένει όταν ανοίγετε ξανά
+Πιο σταθερή και ομαλή λειτουργία
+
+### App Store (fi)
+
+Kuuntele päivän kaksi tahtia widgetistä
+Nuottisi säilyvät, kun avaat sovelluksen uudelleen
+Vakaampi ja sujuvampi kokonaisuus
+
+### App Store (id)
+
+Dengarkan dua birama hari ini dari widget
+Partitur Anda tetap ada saat aplikasi dibuka lagi
+Lebih stabil dan lancar
+
+### App Store (nb)
+
+Hør dagens to takter i widgeten
+Notene dine er der når du åpner appen igjen
+Mer stabil og jevnere i bruk
+
+### App Store (nl)
+
+Beluister de twee maten van de dag in de widget
+Je partituur blijft staan als je de app heropent
+Stabieler en soepeler in gebruik
+
+### App Store (pl)
+
+Odsłuchaj dwa takty dnia w widżecie
+Twoje nuty zostają po ponownym otwarciu
+Stabilniejsze i płynniejsze działanie
+
+### App Store (sv)
+
+Lyssna på dagens två takter i widgeten
+Dina noter finns kvar när du öppnar appen igen
+Stabilare och smidigare överlag
+
+### App Store (tr)
+
+Günün iki ölçüsünü widget'tan dinleyin
+Notanız uygulamayı yeniden açınca yerinde durur
+Daha kararlı ve akıcı çalışma
+
 ## 2026.50.1
 
 ### 앱스토어 (한국어)
