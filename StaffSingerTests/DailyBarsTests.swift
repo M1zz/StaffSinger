@@ -22,7 +22,8 @@ final class DailyBarsTests: XCTestCase {
     }
 
     func testSameDaySameBarsAndDaysDiffer() {
-        XCTAssertEqual(DailyBars(day: 739_000), DailyBars(day: 739_000))
+        let midnight = Calendar.current.startOfDay(for: .now)
+        XCTAssertEqual(DailyBars.on(midnight), DailyBars.on(midnight.addingTimeInterval(3600 * 20)))
         XCTAssertGreaterThan(Set((0..<30).map { DailyBars(day: 739_000 + $0).notes.map(\.step) }).count, 25)
     }
 

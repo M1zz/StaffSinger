@@ -42,7 +42,9 @@ struct DailyBars: Equatable {
     }
 
     static func on(_ date: Date, calendar: Calendar = .current) -> DailyBars {
-        DailyBars(day: calendar.ordinality(of: .day, in: .era, for: date) ?? 0)
+        // era 로 세면 옛 시간대 차이 때문에 자정 직후가 어제로 나온다 — 2001년 첫날부터 센다.
+        DailyBars(day: calendar.dateComponents([.day], from: calendar.startOfDay(for: Date(timeIntervalSinceReferenceDate: 0)),
+                                              to: calendar.startOfDay(for: date)).day ?? 0)
     }
 }
 
