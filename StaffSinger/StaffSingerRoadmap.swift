@@ -62,7 +62,7 @@ extension StaffSingerSpec {
         .init(id: "notifications", status: .planned,
               title: NSLocalizedString("연습 알림", comment: "Roadmap item: practice reminders"),
               detail: NSLocalizedString("잊지 않도록 정한 시간에 시창 연습을 알려 줘요.", comment: "Roadmap item detail: practice reminders")),
-        .init(id: "widgets", status: .planned,
+        .init(id: "widgets", status: .building,
               title: NSLocalizedString("홈 화면 위젯", comment: "Roadmap item: home screen widgets"),
               detail: NSLocalizedString("앱을 열지 않고 홈 화면에서 바로 연습을 시작해요.", comment: "Roadmap item detail: home screen widgets")),
         .init(id: "shortcuts", status: .planned,

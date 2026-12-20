@@ -306,6 +306,13 @@ final class AudioEngine: ObservableObject {
         }
     }
 
+    /// 화면 없이(홈 화면 위젯) 들려줄 때: 소리 준비를 기다렸다가 끝까지 울린다.
+    func playToEnd(score: Score) async {
+        await setSession(recording: false)
+        play(score: score)
+        await playbackTask?.value
+    }
+
     func stop() {
         playbackTask?.cancel()
         playbackTask = nil

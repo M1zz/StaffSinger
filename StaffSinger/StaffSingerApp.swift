@@ -13,7 +13,11 @@ struct StaffSingerApp: App {
     init() {
         // 사용량 기록 · 크래시 진단 · 익명 사용 통계 (FeedbackHub)
         LeeoKit.bootstrap(StaffSingerSpec.self)
+        // 홈 화면 위젯의 재생 단추 (→ DailyBars.swift). 화면이 없어도 되게 소리 엔진을 따로, 처음 누를 때 만든다.
+        PlayDailyBarsIntent.play = { await Self.widgetAudio.playToEnd(score: $0.score) }
     }
+
+    @MainActor private static let widgetAudio = AudioEngine()
 
     var body: some Scene {
         WindowGroup {
@@ -31,6 +35,17 @@ struct StaffSingerApp: App {
                 // 창 크기로 접힘을 재서 아래로 흘린다. 시트 · 알림창도 접힌 선을 비킨다 (LeeoKit Fold).
                 .foldAware()
         }
+    }
+}
+
+extension DailyBars {
+    /// 소리 엔진이 읽는 악보로.
+    var score: Score {
+        var score = Score()
+        score.notes = notes.map {
+            ScoreNote(pitch: Pitch(midi: $0.midi), duration: $0.length == 1 ? .quarter : .half, beatOffset: Double($0.beat))
+        }
+        return score
     }
 }
 
