@@ -141,8 +141,7 @@ struct InkEditor: View {
     /// 지금 템포 · 박자표 · 조표가 적힌 한 칸. 누르면 바꾼다.
     private var scoreButton: some View {
         let key = vm.score.keySignature
-        let keyName = key == 0 ? String(localized: "다장조")
-            : "\(KeySignature(count: key).tonic) \(KeySignature(count: key).shortLabel)"
+        let keyName = KeySignature(count: key).name
         return Button { showScoreSettings = true } label: {
             Text(verbatim: "\u{2669}=\(Int(vm.score.tempo)) · \(vm.score.beatsPerMeasure)/\(vm.score.beatUnit) · \(keyName)")
                 .font(.subheadline.weight(.bold).monospacedDigit())
@@ -299,7 +298,7 @@ struct InkEditor: View {
                         vm.restMode = false
                     } else {
                         vm.selectedDuration = dur
-                        if let id = vm.selectedNoteID { vm.changeDuration(of: id, to: dur) }
+                        if let id = vm.pickedNoteID { vm.changeDuration(of: id, to: dur) }
                     }
                 } label: {
                     Group {
@@ -329,7 +328,7 @@ struct InkEditor: View {
                     get: { vm.selectedDotted },
                     set: {
                         vm.selectedDotted = $0
-                        if let id = vm.selectedNoteID { vm.setDotted(of: id, $0) }
+                        if let id = vm.pickedNoteID { vm.setDotted(of: id, $0) }
                     }))
                 Toggle("셋잇단음표", isOn: $vm.tripletMode)
             } label: {

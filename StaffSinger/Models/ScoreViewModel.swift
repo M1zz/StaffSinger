@@ -179,6 +179,11 @@ final class ScoreViewModel: ObservableObject {
         return score.notes.first { $0.id == id }
     }
 
+    /// The note the user picked by hand, if it is the one selected now. Length
+    /// and dot buttons change only this one — a note that was merely just placed
+    /// stays selected (for nudging), but the next note's length is the next note's.
+    var pickedNoteID: UUID? { selectedNoteID == cursorID ? cursorID : nil }
+
     // MARK: - Placing notes
 
     /// Add a note at the given pitch. Behavior depends on `chordMode`:

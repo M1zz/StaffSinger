@@ -40,4 +40,24 @@ final class EditorFlowTests: XCTestCase {
         XCTAssertTrue(notes.firstMatch.waitForExistence(timeout: 3), "오선을 눌렀는데 음이 안 들어간다")
         XCTAssertTrue(app.buttons["쉼표 모드"].exists, "음을 넣었는데 음표 도구가 닫혔다")
     }
+
+    /// 방금 넣은 음은 다음 길이를 골라도 그대로, 직접 눌러 고른 음은 바뀐다. 조표는 이름으로 나온다.
+    func testLengthButtonsLeaveTheLastNoteAlone() {
+        app.buttons["건반"].tap()
+        let delete = app.buttons["마지막 음 지우기"]
+        XCTAssertTrue(delete.waitForExistence(timeout: 5))
+        while delete.isEnabled { delete.tap() }
+
+        app.buttons["4분음표"].firstMatch.tap()
+        app.buttons["C 4"].tap()
+        app.buttons["2분음표"].firstMatch.tap()
+        let placed = app.buttons["C 4, 4분음표"]
+        XCTAssertTrue(placed.waitForExistence(timeout: 3), "길이를 골랐더니 방금 넣은 음까지 바뀌었다")
+        app.buttons["E 4"].tap()
+        XCTAssertTrue(app.buttons["E 4, 2분음표"].waitForExistence(timeout: 3))
+
+        placed.tap()
+        app.buttons["8분음표"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["C 4, 8분음표"].waitForExistence(timeout: 3), "직접 고른 음의 길이가 안 바뀐다")
+    }
 }

@@ -242,6 +242,13 @@ final class MusicModelTests: XCTestCase {
     }
 
     func testKeySignatureShortLabel() {
+        // 이름은 열다섯 조 모두 "사장조" 한 가지 꼴이고, 조마다 다르다.
+        let names = (-7...7).map { KeySignature(count: $0).name }
+        XCTAssertEqual(Set(names).count, 15)
+        if Bundle.main.preferredLocalizations.first == "ko" {
+            XCTAssertTrue(names.allSatisfy { $0.hasSuffix("장조") })
+            XCTAssertEqual([0, 1, -1, -2].map { KeySignature(count: $0).name }, ["다장조", "사장조", "바장조", "내림나장조"])
+        }
         XCTAssertEqual(KeySignature(count: 0).shortLabel, "")
         XCTAssertEqual(KeySignature(count: 3).shortLabel, "♯3")
         XCTAssertEqual(KeySignature(count: -4).shortLabel, "♭4")
@@ -358,6 +365,22 @@ final class EditorBehaviorTests: XCTestCase {
 
     private func makeVM() -> ScoreViewModel {
         ScoreViewModel(audio: AudioEngine())
+    }
+
+    /// 길이 단추는 직접 고른 음만 바꾼다. 방금 넣었을 뿐인 음은 그대로 — 다음에 넣을 음의 길이만 바뀐다.
+    @MainActor
+    func testLengthChangesOnlyAPickedNote() {
+        let vm = ScoreViewModel(audio: AudioEngine())
+        vm.selectedDuration = .quarter; vm.selectedDotted = false
+        vm.addNote(pitch: .middleC)
+        XCTAssertNotNil(vm.selectedNoteID)
+        XCTAssertNil(vm.pickedNoteID, "방금 넣은 음은 고른 음이 아니다")
+
+        vm.pick(vm.score.notes[0].id)
+        XCTAssertEqual(vm.pickedNoteID, vm.score.notes[0].id)
+
+        vm.dropCursor()
+        XCTAssertNil(vm.pickedNoteID, "고르기를 마치면 다시 다음 음의 길이만 바뀐다")
     }
 
     /// A score and its settings come back after the app is closed and reopened.

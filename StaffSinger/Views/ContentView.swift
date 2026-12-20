@@ -372,14 +372,14 @@ struct ContentView: View {
             ForEach(NoteDuration.allCases) { dur in
                 toolChip(selected: vm.selectedDuration == dur) {
                     vm.selectedDuration = dur
-                    if let id = vm.selectedNoteID { vm.changeDuration(of: id, to: dur) }
+                    if let id = vm.pickedNoteID { vm.changeDuration(of: id, to: dur) }
                 } label: {
                     NoteDurationGlyph(duration: dur)
                 }
             }
             toolChip(selected: vm.selectedDotted) {
                 vm.selectedDotted.toggle()
-                if let id = vm.selectedNoteID { vm.setDotted(of: id, vm.selectedDotted) }
+                if let id = vm.pickedNoteID { vm.setDotted(of: id, vm.selectedDotted) }
             } label: {
                 Text("\u{2022}").font(.system(size: 26, weight: .black)).foregroundColor(.primary)
             }

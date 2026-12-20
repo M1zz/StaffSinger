@@ -224,27 +224,36 @@ struct KeySignature {
         return 0
     }
 
-    /// Full label, e.g. "G장조 (♯1)" or "B♭장조 (♭2)".
+    /// The major key's name the way the language says it: "사장조", "G major", "ト長調", "G-Dur".
+    var name: String {
+        let sharps = [String(localized: "다장조"),
+                      String(localized: "사장조"),
+                      String(localized: "라장조"),
+                      String(localized: "가장조"),
+                      String(localized: "마장조"),
+                      String(localized: "나장조"),
+                      String(localized: "올림바장조"),
+                      String(localized: "올림다장조")]
+        let flats = [String(localized: "다장조"),
+                      String(localized: "바장조"),
+                      String(localized: "내림나장조"),
+                      String(localized: "내림마장조"),
+                      String(localized: "내림가장조"),
+                      String(localized: "내림라장조"),
+                      String(localized: "내림사장조"),
+                      String(localized: "내림다장조")]
+        return count >= 0 ? sharps[min(count, 7)] : flats[min(-count, 7)]
+    }
+
+    /// Name with its accidentals for the pickers, e.g. "사장조 (♯1)". The isolate marks keep "♯1" in order in Arabic.
     var label: String {
-        let sharpTonic = ["C","G","D","A","E","B","F♯","C♯"]
-        let flatTonic  = ["C","F","B♭","E♭","A♭","D♭","G♭","C♭"]
-        if count == 0 { return String(localized: "다장조 C (조표 없음)") }
-        if count > 0 { return String(localized: "\(sharpTonic[min(count,7)])장조 (♯\(count))", locale: .app) }
-        return String(localized: "\(flatTonic[min(-count,7)])장조 (♭\(-count))", locale: .app)
+        count == 0 ? name : "\(name) (\u{2066}\(shortLabel)\u{2069})"
     }
 
     /// Compact label for the header, e.g. "♯2" / "♭3" / "" for C major.
     var shortLabel: String {
         if count == 0 { return "" }
         return count > 0 ? "♯\(count)" : "♭\(-count)"
-    }
-
-    /// Tonic note name of the major key, e.g. "C", "G", "B♭" — for compact chips.
-    var tonic: String {
-        let sharpTonic = ["C","G","D","A","E","B","F♯","C♯"]
-        let flatTonic  = ["C","F","B♭","E♭","A♭","D♭","G♭","C♭"]
-        if count >= 0 { return sharpTonic[min(count, 7)] }
-        return flatTonic[min(-count, 7)]
     }
 }
 

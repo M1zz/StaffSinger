@@ -96,9 +96,8 @@ struct EditorToolbar: View {
             keyStepButton("♭", to: key - 1, enabled: key > -7)
                 .accessibilityLabel("플랫 쪽으로")
 
-            // Current key, e.g. "다장조" or "G ♯1" / "B♭ ♭2".
-            Text(key == 0 ? String(localized: "다장조")
-                          : "\(KeySignature(count: key).tonic) \(KeySignature(count: key).shortLabel)")
+            // Current key by name, e.g. "다장조", "사장조".
+            Text(KeySignature(count: key).name)
                 .font(.subheadline.weight(.bold).monospacedDigit())   // 고정폭 글꼴엔 아랍 글자가 없다
                 .foregroundColor(key == 0 ? .secondary : .accentColor)
                 .frame(minWidth: 86)
@@ -151,7 +150,7 @@ struct EditorToolbar: View {
                 vm.restMode = false          // one-shot: back to note mode
             } else {
                 vm.selectedDuration = dur
-                if let id = vm.selectedNoteID {
+                if let id = vm.pickedNoteID {
                     vm.changeDuration(of: id, to: dur)
                 }
             }
@@ -176,12 +175,12 @@ struct EditorToolbar: View {
         .accessibilityAddTraits(!vm.restMode && vm.selectedDuration == dur ? .isSelected : [])
     }
 
-    /// Dot toggle — newly placed notes get 1.5× length; also dots the current
-    /// selection so it tracks the duration buttons.
+    /// Dot toggle — newly placed notes get 1.5× length; also dots the note
+    /// picked by hand so it tracks the duration buttons.
     private var dotButton: some View {
         Button {
             vm.selectedDotted.toggle()
-            if let id = vm.selectedNoteID {
+            if let id = vm.pickedNoteID {
                 vm.setDotted(of: id, vm.selectedDotted)
             }
         } label: {
