@@ -315,7 +315,7 @@ struct ProGraduationSheet: View {
 // MARK: - 설정의 Pro 줄
 
 /// 설정 맨 위 '요금제와 응원' 칸. 초견 Pro 줄(무료면 페이월로, 구독 중이면 구독 관리와 '평생으로 바꾸기'),
-/// 그 아래 응원 · 선물(`support`), 복원은 늘 칸 끝에.
+/// 그 아래 내 회원 카드 · 응원 · 선물(`support`), 복원은 늘 칸 끝에.
 struct ProSettingsSection<Support: View>: View {
     @ViewBuilder var support: Support
     @State private var pro = ProAccess.shared
@@ -351,6 +351,8 @@ struct ProSettingsSection<Support: View>: View {
                 // 페이월 전에 설치한 사람 · 가족 공유로 받은 사람.
                 Label("초견 Pro 사용 중", systemImage: "checkmark.seal.fill")
             }
+            // 내 회원 카드 — 요금제 · 응원 중 높은 쪽의 등급. 등급이 있을 때만 선다.
+            LeeoMemberCardRow<StaffSingerSpec>()
             support
             Button {
                 Task {
