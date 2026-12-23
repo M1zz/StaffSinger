@@ -338,9 +338,15 @@ struct ProSettingsSection<Support: View>: View {
                     }
                 }
             } else if pro.ownsLifetime {
-                Label("초견 Pro 평생 사용 중", systemImage: "checkmark.seal.fill")
+                // 산 사람은 눌러서 내 회원 카드로 들어간다
+                LeeoPlanLink<StaffSingerSpec> {
+                    Label("초견 Pro 평생 사용 중", systemImage: "checkmark.seal.fill")
+                }
             } else if pro.subscription != nil {
-                Label("초견 Pro 구독 중", systemImage: "checkmark.seal.fill")
+                // 산 사람은 눌러서 내 회원 카드로 들어간다
+                LeeoPlanLink<StaffSingerSpec> {
+                    Label("초견 Pro 구독 중", systemImage: "checkmark.seal.fill")
+                }
                 Button { showManage = true } label: {
                     Label("구독 관리", systemImage: "creditcard")
                 }
@@ -349,10 +355,11 @@ struct ProSettingsSection<Support: View>: View {
                 }
             } else {
                 // 페이월 전에 설치한 사람 · 가족 공유로 받은 사람.
-                Label("초견 Pro 사용 중", systemImage: "checkmark.seal.fill")
+                // 산 사람은 눌러서 내 회원 카드로 들어간다
+                LeeoPlanLink<StaffSingerSpec> {
+                    Label("초견 Pro 사용 중", systemImage: "checkmark.seal.fill")
+                }
             }
-            // 내 회원 카드 — 요금제 · 응원 중 높은 쪽의 등급. 등급이 있을 때만 선다.
-            LeeoMemberCardRow<StaffSingerSpec>()
             support
             Button {
                 Task {
