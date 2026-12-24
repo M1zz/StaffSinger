@@ -339,13 +339,17 @@ struct ProSettingsSection<Support: View>: View {
                 }
             } else if pro.ownsLifetime {
                 // 산 사람은 눌러서 내 회원 카드로 들어간다
-                LeeoPlanLink<StaffSingerSpec> {
+                LeeoPlanLink<StaffSingerSpec>(.staffSingerPro) {
                     Label("초견 Pro 평생 사용 중", systemImage: "checkmark.seal.fill")
+                } plans: {
+                    ProPaywallView()
                 }
             } else if pro.subscription != nil {
                 // 산 사람은 눌러서 내 회원 카드로 들어간다
-                LeeoPlanLink<StaffSingerSpec> {
+                LeeoPlanLink<StaffSingerSpec>(.staffSingerPro) {
                     Label("초견 Pro 구독 중", systemImage: "checkmark.seal.fill")
+                } plans: {
+                    ProPaywallView()
                 }
                 Button { showManage = true } label: {
                     Label("구독 관리", systemImage: "creditcard")
@@ -356,8 +360,10 @@ struct ProSettingsSection<Support: View>: View {
             } else {
                 // 페이월 전에 설치한 사람 · 가족 공유로 받은 사람.
                 // 산 사람은 눌러서 내 회원 카드로 들어간다
-                LeeoPlanLink<StaffSingerSpec> {
+                LeeoPlanLink<StaffSingerSpec>(.staffSingerPro) {
                     Label("초견 Pro 사용 중", systemImage: "checkmark.seal.fill")
+                } plans: {
+                    ProPaywallView()
                 }
             }
             support
@@ -379,5 +385,13 @@ struct ProSettingsSection<Support: View>: View {
         } footer: {
             if let restoreMessage { Text(restoreMessage) }
         }
+    }
+}
+
+// MARK: - 회원 카드 화면에 넘길 지금 요금제 (→ LeeoPlanLink)
+
+private extension LeeoPlan {
+    static var staffSingerPro: LeeoPlan {
+        LeeoPlan(id: "pro", name: "Pro", features: ProFeature.allCases.map { .init(icon: $0.systemImage, title: $0.title) })
     }
 }
