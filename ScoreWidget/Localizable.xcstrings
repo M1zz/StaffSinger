@@ -203,7 +203,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sing sie erst im Kopf, dann spiel sie ab und vergleiche."
+            "value": "Sing die Noten erst im Kopf, dann spiel sie ab und vergleiche."
           }
         },
         "fr": {
@@ -215,7 +215,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cantala prima nella tua testa, poi riproducila per verificare."
+            "value": "Prima canta a mente, poi riproduci per verificare."
           }
         },
         "pt-BR": {
@@ -251,13 +251,13 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Τραγουδήστε τη πρώτα από μέσα σας και μετά παίξτε τη για να συγκρίνετε."
+            "value": "Τραγουδήστε την πρώτα από μέσα σας και μετά παίξτε την για να συγκρίνετε."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Laula ne ensin mielessäsi ja toista sitten tarkistaaksesi."
+            "value": "Laula ensin mielessäsi ja tarkista sitten kuuntelemalla."
           }
         },
         "id": {
@@ -293,7 +293,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Önce içinizden söyleyin, sonra çalıp karşılaştırın."
+            "value": "Önce içinden söyle, sonra çalıp karşılaştır."
           }
         },
         "ar": {
@@ -310,13 +310,13 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "مازورتان كل يوم"
+            "value": "مازورتا اليوم"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dva takty denně"
+            "value": "Dnešní dva takty"
           }
         },
         "da": {
@@ -334,7 +334,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Δύο μέτρα τη μέρα"
+            "value": "Τα δύο μέτρα της ημέρας"
           }
         },
         "en": {
@@ -352,31 +352,31 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dos compases al día"
+            "value": "Los dos compases de hoy"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaksi tahtia päivässä"
+            "value": "Päivän kaksi tahtia"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deux mesures par jour"
+            "value": "Les deux mesures du jour"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dua birama sehari"
+            "value": "Dua birama hari ini"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Due battute al giorno"
+            "value": "Le due battute di oggi"
           }
         },
         "ja": {
@@ -388,31 +388,31 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "To takter om dagen"
+            "value": "Dagens to takter"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Twee maten per dag"
+            "value": "De twee maten van vandaag"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dwa takty dziennie"
+            "value": "Dwa takty na dziś"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dois compassos por dia"
+            "value": "Os dois compassos de hoje"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Два такта в день"
+            "value": "Два такта на сегодня"
           }
         },
         "sv": {
@@ -424,13 +424,13 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "วันละสองห้อง"
+            "value": "โน้ตสองห้องของวันนี้"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Günde iki ölçü"
+            "value": "Bugünün iki ölçüsü"
           }
         },
         "vi": {

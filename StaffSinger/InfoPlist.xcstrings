@@ -192,13 +192,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "StaffSingerは、譜面を撮影して参考画像として読み込むためにカメラを使用します。"
+            "value" : "StaffSingerは、楽譜を撮影して参考画像として読み込むためにカメラを使用します。"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "StaffSinger использует камеру, чтобы сфотографировать ноты и загрузить снимок как опорное изображение."
+            "value" : "StaffSinger использует камеру, чтобы сфотографировать ноты и загрузить снимок для сверки."
           }
         },
         "es" : {
@@ -234,19 +234,19 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "StaffSinger ใช้กล้องเพื่อถ่ายภาพโน้ตและโหลดเป็นภาพอ้างอิง"
+            "value" : "StaffSinger ใช้กล้องเพื่อถ่ายภาพโน้ตเพลงและโหลดเป็นภาพอ้างอิง"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "StaffSinger dùng máy ảnh để chụp ảnh bản nhạc và tải làm ảnh tham chiếu."
+            "value" : "StaffSinger dùng máy ảnh để chụp bản nhạc làm ảnh tham khảo."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "StaffSinger používá fotoaparát k vyfocení partitury a jejímu načtení jako referenčního obrázku."
+            "value" : "StaffSinger používá fotoaparát k vyfocení not a jejich načtení jako referenčního obrázku."
           }
         },
         "da" : {
@@ -264,7 +264,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "StaffSinger käyttää kameraa nuotin kuvaamiseen ja sen lataamiseen vertailukuvaksi."
+            "value" : "StaffSinger käyttää kameraa nuottien kuvaamiseen ja kuvan tuomiseen vertailukuvaksi."
           }
         },
         "id" : {
@@ -288,7 +288,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "StaffSinger używa aparatu do zrobienia zdjęcia partytury i wczytania go jako obrazu referencyjnego."
+            "value" : "StaffSinger używa aparatu do zrobienia zdjęcia nut i wczytania go jako obrazu referencyjnego."
           }
         },
         "sv" : {
@@ -329,7 +329,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "StaffSinger uses the microphone to turn the note names you say, or the notes you hum, into notes on the staff. Audio is processed on this device only and is never saved."
+            "value" : "StaffSinger uses the microphone to turn the note names you say, or the notes you hum, into notes on the stave. Audio is processed on this device only and is never saved."
           }
         },
         "zh-Hans" : {
@@ -353,7 +353,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "StaffSinger использует микрофон, чтобы превращать названные или напетые вами ноты в ноты на нотном стане. Звук обрабатывается только на устройстве и не сохраняется."
+            "value" : "StaffSinger использует микрофон, чтобы записывать названные или напетые вами ноты на нотный стан. Звук обрабатывается только на устройстве и не сохраняется."
           }
         },
         "es" : {
