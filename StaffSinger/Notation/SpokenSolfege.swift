@@ -127,7 +127,8 @@ enum SpokenSolfege {
                                        "점4분음표", "점8분음표", "4분쉼표", "8분쉼표"]
             : ["do", "re", "mi", "fa", "sol", "la", "ti", "rest", "high", "low", "sharp", "flat",
                "whole note", "half note", "quarter note", "eighth note", "sixteenth note",
-               "dotted quarter note", "quarter rest", "eighth rest"]
+               "dotted quarter note", "quarter rest", "eighth rest",
+               "minim", "crotchet", "quaver", "semiquaver", "dotted crotchet", "crotchet rest", "quaver rest"]
     }
 
     /// A word that is only a modifier ("high", "flat", "높은"), or nil.
@@ -368,7 +369,7 @@ enum SpokenSolfege {
     /// accepted as the recognizer writes them ("사분", "4 분", "십육분").
     private static let lengthPattern = try! NSRegularExpression(pattern:
         "(점\\s*|dotted\\s+)?" +
-        "(?:(16|십\\s*육|2|이|4|사|8|팔)\\s*분|(온)\\s*(?=음|쉼)|(whole|half|quarter|eighth|8th|sixteenth|16th))" +
+        "(?:(16|십\\s*육|2|이|4|사|8|팔)\\s*분|(온)\\s*(?=음|쉼)|(whole|half|quarter|eighth|8th|sixteenth|16th|semibreve|minim|crotchet|semiquaver|quaver)s?)" +
         "\\s*(음표|쉼표|음|쉼|notes?|rests?)?")
 
     private static let lengthWords: [String: NoteDuration] = [
@@ -376,7 +377,8 @@ enum SpokenSolfege {
         "2": .half, "이": .half, "half": .half,
         "4": .quarter, "사": .quarter, "quarter": .quarter,
         "8": .eighth, "팔": .eighth, "eighth": .eighth, "8th": .eighth,
-        "16": .sixteenth, "십육": .sixteenth, "sixteenth": .sixteenth, "16th": .sixteenth
+        "16": .sixteenth, "십육": .sixteenth, "sixteenth": .sixteenth, "16th": .sixteenth,
+        "semibreve": .whole, "minim": .half, "crotchet": .quarter, "quaver": .eighth, "semiquaver": .sixteenth
     ]
 
     /// Turn a score read out loud into notes, laid end to end.

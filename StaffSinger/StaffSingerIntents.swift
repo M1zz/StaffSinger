@@ -101,6 +101,7 @@ struct StaffSingerShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: ScanScoreIntent(),
             phrases: [
+                "Take a photo of my sheet music with \(.applicationName)",
                 "Scan sheet music with \(.applicationName)",
                 "Scan a score with \(.applicationName)"
             ],
@@ -110,6 +111,7 @@ struct StaffSingerShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: PlayScoreIntent(),
             phrases: [
+                "Play my sheet music with \(.applicationName)",
                 "Play the score in \(.applicationName)",
                 "\(.applicationName) play"
             ],
@@ -119,6 +121,7 @@ struct StaffSingerShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: SolfegeDictationIntent(),
             phrases: [
+                "Write down the notes I sing in \(.applicationName)",
                 "Dictate notes in \(.applicationName)",
                 "Sing notes into \(.applicationName)"
             ],
@@ -128,6 +131,7 @@ struct StaffSingerShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: PlayNotesFromTextIntent(),
             phrases: [
+                "Play these notes in \(.applicationName)",
                 "Play notes in \(.applicationName)",
                 "Write notes in \(.applicationName)"
             ],

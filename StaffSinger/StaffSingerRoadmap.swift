@@ -65,7 +65,7 @@ extension StaffSingerSpec {
         .init(id: "widgets", status: .building,
               title: NSLocalizedString("홈 화면 위젯", comment: "Roadmap item: home screen widgets"),
               detail: NSLocalizedString("앱을 열지 않고 홈 화면에서 바로 연습을 시작해요.", comment: "Roadmap item detail: home screen widgets")),
-        .init(id: "shortcuts", status: .planned,
+        .init(id: "shortcuts", status: .shipped("1.0.5"),
               title: NSLocalizedString("Siri와 단축어", comment: "Roadmap item: Siri and Shortcuts"),
               detail: NSLocalizedString("Siri에게 말하거나 단축어로 바로 실행해요.", comment: "Roadmap item detail: Siri and Shortcuts")),
         .init(id: "lang.english", status: .shipped("1.0.4"),

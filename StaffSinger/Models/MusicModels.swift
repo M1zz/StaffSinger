@@ -77,12 +77,23 @@ struct Pitch: Equatable, Hashable, Codable {
     /// Scientific octave. MIDI 60 (Middle C) is octave 4.
     var octave: Int { midi / 12 - 1 }
 
+    /// 독일 · 북유럽 · 체코 · 폴란드는 시를 H, 내림나를 B 로 부른다. 조 이름 번역(나장조 = "H-Dur")이 그 말이다.
+    private static let callsBNaturalH = String(localized: "나장조").hasPrefix("H")
+
+    /// 화면에 적는 음 이름. 글로 적는 악보(`ScoreTextFormat`)는 어디서나 `name` 을 쓴다.
+    var displayName: String {
+        guard Self.callsBNaturalH, letterIndex == 6 else { return name }
+        return alteration == -1 ? "B" : name.replacingOccurrences(of: "B", with: "H")
+    }
+
     /// Display label like "C4", "C#5", or "Bb3".
-    var label: String { "\(name)\(octave)" }
+    var label: String { "\(displayName)\(octave)" }
 
     /// VoiceOver 가 읽을 이름. "C#4" 의 '#'·'b' 를 말로 풀어 "C 샵 4" 처럼 읽힌다.
     var accessibilityLabel: String {
-        let letter = ["C", "D", "E", "F", "G", "A", "B"][letterIndex]
+        let saysH = Self.callsBNaturalH && letterIndex == 6
+        if saysH, alteration == -1 { return "B \(octave)" }
+        let letter = saysH ? "H" : ["C", "D", "E", "F", "G", "A", "B"][letterIndex]
         let spelled: String
         switch alteration {
         case 1:  spelled = String(localized: "\(letter) 샵")

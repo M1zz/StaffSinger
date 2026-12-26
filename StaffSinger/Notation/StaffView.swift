@@ -772,7 +772,7 @@ private struct NoteEditorPopover: View {
             if !note.isRest {
                 accidentalButton("\u{266D}", semitones: -1)   // ♭
                     .accessibilityLabel("반음 내리기")
-                Text(note.pitch.name)
+                Text(note.pitch.displayName)
                     .font(.system(size: 15, weight: .bold, design: .rounded))
                     .monospacedDigit()
                     .frame(minWidth: 34)
