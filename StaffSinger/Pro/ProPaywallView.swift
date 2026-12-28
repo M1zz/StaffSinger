@@ -19,6 +19,8 @@ import LeeoKit
 struct ProPaywallView: View {
     /// 어디서 막혀 들어왔는가. 그 줄을 비교표에서 강조한다.
     var highlight: ProFeature?
+    /// 통계에 남길 진입점. 없으면 막힌 기능 이름, 그것도 없으면 설정.
+    var reason: String?
 
     @State private var pro = ProAccess.shared
     @Environment(\.dismiss) private var dismiss
@@ -72,7 +74,12 @@ struct ProPaywallView: View {
                     .disabled(pro.isWorking)
                 }
             }
-            .task { await loadPlans() }
+            .task {
+                if !pro.hasPro {
+                    LeeoAnalyticsCenter.track(.paywallShown(reason: reason ?? highlight?.rawValue ?? "settings"))
+                }
+                await loadPlans()
+            }
         }
     }
 

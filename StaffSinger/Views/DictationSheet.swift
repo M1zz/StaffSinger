@@ -270,6 +270,12 @@ struct DictationSheet: View {
                 LeeoTipAskSlot<StaffSingerSpec>(tipJar: StaffSingerTip.tipJar,
                                                 reached: StaffSingerTipMoments.reachedNow)
             }
+            // 체험 중이면 몇 번 남았는지 미리 보인다. 다 쓴 뒤에 예고 없이 막히지 않게.
+            if let left = ProAccess.shared.freeUsesLeft(.dictation), left > 0 {
+                Label(String(localized: "무료 체험 \(left)번 남음", locale: .app), systemImage: "gift")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
             VStack(alignment: .leading, spacing: 6) {
                 Text("음 길이").font(.subheadline.weight(.semibold))
                 Picker("음 길이", selection: $dictation.grid) {

@@ -48,6 +48,8 @@ struct ContentView: View {
     @State private var showDictation = false
     /// 무료 체험 세 번을 다 쓴 기능. 서면 그 기능을 앞세운 페이월이 뜬다 (→ Pro/).
     @State private var paywallFeature: ProFeature?
+    /// 페이월이 어디서 열렸는지 통계에 남길 이름 (막힘: 기능 이름, 마지막 무료 성공 뒤: 기능 이름 + "_lastFree").
+    @State private var paywallReason: String?
     /// 구독 6개월째 · 갱신 7일 전의 '구독 졸업' 제안.
     @State private var showGraduation = false
     @State private var pro = ProAccess.shared
@@ -135,9 +137,9 @@ struct ContentView: View {
                     showApertureCamera = false
                     reference.set(img)
                     // 읽는 모습은 누구에게나 보여 주고, 악보로 받는 데서 Pro 를 묻는다.
-                    guard pro.allows(.transcribe) else { paywallFeature = .transcribe; return }
+                    guard pro.allows(.transcribe) else { block(.transcribe); return }
                     vm.importReading(reading)
-                    pro.recordUse(.transcribe)
+                    used(.transcribe)
                 },
                 onNote: { audio.audition(vm.keyed($0)) },
                 onCancel: { showApertureCamera = false }
@@ -170,7 +172,7 @@ struct ContentView: View {
                 }
             }
         }
-        .sheet(item: $paywallFeature) { ProPaywallView(highlight: $0) }
+        .sheet(item: $paywallFeature) { ProPaywallView(highlight: $0, reason: paywallReason) }
         .sheet(isPresented: $showGraduation) { ProGraduationSheet() }
         // 앱을 열 때와 다시 앞에 올 때 영수증을 읽는다. 구독 졸업을 제안할 때면 한 번 띄운다.
         .task(id: scenePhase) {
@@ -508,7 +510,7 @@ struct ContentView: View {
     /// 재생할 수 있는 상태로 뜨고, 확인할 음은 "N개 확인" 칩이 안내한다.
     private func transcribe(announce: Bool) {
         guard let img = reference.image else { return }
-        guard pro.allows(.transcribe) else { paywallFeature = .transcribe; return }
+        guard pro.allows(.transcribe) else { block(.transcribe); return }
         let measureBeats = vm.score.measureCapacity
         let clef = vm.score.clef
         Task {
@@ -523,9 +525,14 @@ struct ContentView: View {
                 omrMessage = String(localized: "악보를 인식하지 못했습니다. 깨끗한 인쇄·한 줄·정면 사진일수록 잘 됩니다.")
             } else {
                 vm.importReading(reading)
-                pro.recordUse(.transcribe)
+                used(.transcribe)
                 if announce {
-                    omrMessage = String(localized: "\(notes.count)개 음표를 인식했습니다 (실험적).\n음높이·길이는 직접 확인하고 고쳐 주세요.", locale: .app)
+                    var message = String(localized: "\(notes.count)개 음표를 인식했습니다 (실험적).\n음높이·길이는 직접 확인하고 고쳐 주세요.", locale: .app)
+                    // 체험 중이면 몇 번 남았는지 함께 알린다. 마지막 한 번 뒤에는 페이월이 대신 말한다.
+                    if let left = pro.freeUsesLeft(.transcribe), left > 0 {
+                        message += "\n" + String(localized: "무료 체험 \(left)번 남음", locale: .app)
+                    }
+                    omrMessage = message
                 }
             }
         }
@@ -535,13 +542,33 @@ struct ContentView: View {
     private func importDictated(_ notes: [ScoreNote]) {
         guard !notes.isEmpty else { return }
         vm.importNotes(notes)
-        pro.recordUse(.dictation)
+        used(.dictation)
         StaffSingerTipMoments.recordDictated(notes.count)
     }
 
     /// Pro 기능을 연다. 무료 체험 세 번을 다 썼으면 그 기능의 페이월을 띄운다.
     private func openPro(_ feature: ProFeature, _ open: () -> Void) {
-        if pro.allows(feature) { open() } else { paywallFeature = feature }
+        if pro.allows(feature) { open() } else { block(feature) }
+    }
+
+    /// 무료 체험을 다 써서 막혔다. 그 기능의 페이월을 띄운다.
+    private func block(_ feature: ProFeature) {
+        LeeoAnalyticsCenter.track(.gateBlocked(key: feature.rawValue))
+        paywallReason = feature.rawValue
+        paywallFeature = feature
+    }
+
+    /// 무료 체험을 한 번 썼다(음표가 악보에 들어갔다). 그것이 마지막 한 번이었으면,
+    /// 들어간 악보를 먼저 보게 잠깐 둔 뒤 한 번 권한다. 다음에 누를 때 예고 없이 막히지 않게.
+    private func used(_ feature: ProFeature) {
+        pro.recordUse(feature)
+        guard pro.freeUsesLeft(feature) == 0 else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(1.5))
+            guard paywallFeature == nil, !showGraduation, !showDictation, omrMessage == nil else { return }
+            paywallReason = feature.rawValue + "_lastFree"
+            paywallFeature = feature
+        }
     }
 
     /// Defer the crop screen until the picker sheet has dismissed, so the two
