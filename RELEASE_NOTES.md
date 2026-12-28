@@ -1,5 +1,132 @@
 # 릴리즈 노트
 
+## 2026.53.1
+
+### 앱스토어 (한국어)
+
+무료 체험이 몇 번 남았는지 미리 보여요
+마지막 체험 뒤에 요금제를 바로 볼 수 있어요
+
+### App Store (Arabic)
+
+ترى الآن المحاولات المجانية المتبقية
+بعد آخر محاولة تظهر لك الخطط مباشرة
+
+### App Store (en)
+
+See how many free tries you have left
+See plans right after your last free try
+
+### App Store (en-GB)
+
+See how many free tries you have left
+See plans right after your last free try
+
+### App Store (zh-Hans)
+
+现在会显示剩余的免费试用次数
+最后一次试用后可直接查看方案
+
+### App Store (zh-Hant)
+
+現在會顯示剩餘的免費試用次數
+最後一次試用後可直接查看方案
+
+### App Store (ja)
+
+無料お試しの残り回数が見えるように
+最後のお試しのあとにプランを見られます
+
+### App Store (Russian)
+
+Видно, сколько бесплатных попыток есть
+После последней попытки видны тарифы
+
+### App Store (Spanish)
+
+Ahora ves cuántos intentos gratis quedan
+Tras el último intento verás los planes
+
+### App Store (German)
+
+Du siehst, wie viele Versuche übrig sind
+Nach dem letzten Versuch: die Tarife
+
+### App Store (French)
+
+Voyez combien d’essais gratuits il reste
+Après le dernier essai, voyez les offres
+
+### App Store (Italian)
+
+Ora vedi quante prove gratis ti restano
+Dopo l’ultima prova vedi subito i piani
+
+### App Store (pt-BR)
+
+Veja quantas tentativas grátis restam
+Após a última tentativa, veja os planos
+
+### App Store (Thai)
+
+เห็นได้ว่าเหลือทดลองฟรีอีกกี่ครั้ง
+หลังครั้งสุดท้ายจะเห็นแพ็กเกจทันที
+
+### App Store (Vietnamese)
+
+Xem còn bao nhiêu lần dùng thử miễn phí
+Sau lần thử cuối, bạn thấy ngay các gói
+
+### App Store (Czech)
+
+Vidíte, kolik bezplatných pokusů zbývá
+Po posledním pokusu uvidíte tarify
+
+### App Store (Danish)
+
+Se hvor mange gratis forsøg der er igen
+Efter sidste forsøg ser du planerne
+
+### App Store (Greek)
+
+Βλέπετε πόσες δωρεάν δοκιμές απομένουν
+Μετά την τελευταία, βλέπετε τα πλάνα
+
+### App Store (Finnish)
+
+Näet, montako ilmaiskokeilua on jäljellä
+Viime kokeilun jälkeen näet tilaukset
+
+### App Store (Indonesian)
+
+Lihat sisa kesempatan coba gratis Anda
+Setelah coba terakhir, lihat paketnya
+
+### App Store (Norwegian Bokmål)
+
+Se hvor mange gratis forsøk du har igjen
+Etter siste forsøk ser du abonnementene
+
+### App Store (Dutch)
+
+Zie hoeveel gratis pogingen je nog hebt
+Na je laatste poging zie je de opties
+
+### App Store (Polish)
+
+Widzisz, ile darmowych prób Ci zostało
+Po ostatniej próbie zobaczysz plany
+
+### App Store (Swedish)
+
+Se hur många gratis försök du har kvar
+Efter sista försöket ser du planerna
+
+### App Store (Turkish)
+
+Kaç ücretsiz denemeniz kaldığını görün
+Son denemeden sonra planları görürsünüz
+
 ## 2026.52.1
 
 ### 앱스토어 (한국어)

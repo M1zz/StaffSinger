@@ -1,5 +1,12 @@
 # StaffSinger TODO
 
+## 유료 순간 고치기 (2026-12-28, 빌드 확인 전)
+- [x] 계이름 받아쓰기 시트와 채보 결과 알림에 "무료 체험 N번 남음" 을 보인다 (`ProAccess.freeUsesLeft` 를 처음으로 화면에 씀)
+- [x] 마지막 무료 체험이 성공한 직후(1.5초 뒤) 그 기능의 페이월을 한 번 권한다 (`ContentView.used`)
+- [x] 페이월이 뜰 때 `paywallShown(reason:)`, 막힐 때 `gateBlocked(key:)` 를 남긴다. 이유: `dictation` · `transcribe` · `dictation_lastFree` · `transcribe_lastFree` · `settings`
+- [ ] 채보 단추로 마지막 체험을 썼을 때는 결과 알림창이 떠 있어 제안이 서지 않는다(다음에 누를 때 막힘). 알림을 닫은 뒤로 미룰지 정할 것
+- [ ] 사람이 정할 것: Pro 가 입력 지름길 둘뿐이고 하나는 "(실험)" 이다. Pro 에 더할 것이 있는지
+
 ## 아이폰 듀오 대응 (2026-10-30, 듀오 시뮬레이터 빌드 성공 · 실기기 확인 안 함)
 - [x] 루트에 `.foldAware()` (LeeoKit 3.26.1 Fold) — 시트 · 알림창이 접힌 선을 비킨다
 - [x] 펴면 위(가로면 오른쪽) 악보 | 아래(왼쪽) 건반 · 음표 도구. 아래 판은 건반이 기본이고, 음표 도구를 열면 그 자리를 쓴다 (`ContentView.pianoUp`)
