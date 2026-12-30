@@ -60,6 +60,8 @@ struct DictationSheet: View {
     private var takeColumn: some View {
         VStack(spacing: 16) {
             statusView
+                // 받아쓰기가 실패했을 때만 살짝 흔든다.
+                .leeoShake(trigger: dictation.phase, when: { if case .failed = dictation.phase { true } else { false } }())
             recordButton
             if !dictation.heard.isEmpty {
                 heardStrip
