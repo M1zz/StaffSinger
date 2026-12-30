@@ -98,6 +98,8 @@ struct ProPaywallView: View {
                 .foregroundStyle(.tint)   // 앱 색. 새 디자인에서는 먹색 틴트를 따른다
         } else {
             plans
+                // 불러온 요금제가 흐릿했다가 선명하게 나타난다.
+                .animation(.easeOut(duration: 0.4), value: pro.products.isEmpty)
         }
         if let message = pro.failureMessage, !pro.products.isEmpty {
             Label(message, systemImage: "exclamationmark.triangle")
@@ -203,6 +205,7 @@ struct ProPaywallView: View {
                 shortPlans
                 buyButton
             }
+            .transition(.leeoBlur)
         }
     }
 

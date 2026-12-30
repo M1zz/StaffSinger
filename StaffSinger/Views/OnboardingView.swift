@@ -9,6 +9,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 
 struct OnboardingView: View {
     @ObservedObject var vm: ScoreViewModel
@@ -167,6 +168,7 @@ struct OnboardingView: View {
                 Text(verbatim: "\(min(placed, notesToPlace)) / \(notesToPlace)")
                     .font(.title3.monospacedDigit().weight(.semibold))
                     .foregroundStyle(.secondary)
+                    .leeoRolling(placed)
                     .accessibilityHidden(true)
             }
         } stage: {
