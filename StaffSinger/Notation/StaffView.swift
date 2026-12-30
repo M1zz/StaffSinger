@@ -773,7 +773,7 @@ private struct NoteEditorPopover: View {
                 accidentalButton("\u{266D}", semitones: -1)   // ♭
                     .accessibilityLabel("반음 내리기")
                 Text(note.pitch.displayName)
-                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                    .font(.system(.body, design: .rounded, weight: .bold))
                     .monospacedDigit()
                     .frame(minWidth: 34)
                     .accessibilityLabel(note.pitch.accessibilityLabel)
@@ -888,7 +888,7 @@ private struct GhostPreview: View {
 
             // Large pitch read-out, anchored at the landing spot (not the finger).
             Text(pitch.label)
-                .font(.subheadline.weight(.bold))
+                .font(.body.weight(.bold))
                 .monospacedDigit()
                 .padding(.horizontal, 9).padding(.vertical, 4)
                 .background(Capsule().fill(accent))

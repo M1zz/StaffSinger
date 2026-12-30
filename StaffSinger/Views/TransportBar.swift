@@ -32,7 +32,7 @@ struct TransportBar: View {
                 Text(vm.score.title)
                     .font(.headline).lineLimit(1)
                 Text("\(Int(vm.score.tempo)) BPM · \(vm.score.beatsPerMeasure)/\(vm.score.beatUnit)")
-                    .font(.caption).foregroundColor(.secondary)
+                    .font(.body).foregroundColor(.secondary)
             }
 
             Spacer()
