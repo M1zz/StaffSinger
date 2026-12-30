@@ -21,12 +21,16 @@ struct ProPaywallView: View {
     var highlight: ProFeature?
     /// 통계에 남길 진입점. 없으면 막힌 기능 이름, 그것도 없으면 설정.
     var reason: String?
+    /// 마지막 무료 체험을 막 해낸 직후에 권하는 자리의 `reason` 끝말. 막혀서 온 자리와 머리말을 가른다.
+    static let lastFreeSuffix = "_lastFree"
+    private var cameAfterLastFree: Bool { reason?.hasSuffix(Self.lastFreeSuffix) == true }
 
     @State private var pro = ProAccess.shared
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     /// 결제 시트를 **이 페이월이 떠 있는 창**에 띄운다.
     @Environment(\.purchase) private var purchaseAction
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     @State private var term: LeeoPlanTerm = .yearly
     /// 펼쳐서 고른 주 · 월 구독. 고르면 연 / 평생 대신 이것을 산다.
@@ -37,25 +41,27 @@ struct ProPaywallView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    header
-                    comparison
-                    if pro.hasPro {
-                        Label("초견 Pro 를 쓰고 있어요. 고마워요.", systemImage: "checkmark.seal.fill")
-                            .font(.body.weight(.semibold))
-                            .foregroundStyle(.tint)   // 앱 색. 새 디자인에서는 먹색 틴트를 따른다
+                    if verticalSizeClass == .compact {
+                        // 가로로 눕힌 아이폰은 높이가 낮아 표만으로 첫 화면이 찬다.
+                        // 값과 구매 단추를 표 옆에 두어 스크롤 없이 보이게 한다.
+                        HStack(alignment: .top, spacing: 24) {
+                            VStack(alignment: .leading, spacing: 20) {
+                                header
+                                comparison
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            VStack(alignment: .leading, spacing: 20) { offer }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
                     } else {
-                        plans
-                    }
-                    if let message = pro.failureMessage, !pro.products.isEmpty {
-                        Label(message, systemImage: "exclamationmark.triangle")
-                            .font(.body)
-                            .foregroundStyle(Color("OrangeText"))
-                            .fixedSize(horizontal: false, vertical: true)
+                        header
+                        comparison
+                        offer
                     }
                     legal
                 }
                 .padding(24)
-                .frame(maxWidth: 640)
+                .frame(maxWidth: verticalSizeClass == .compact ? 960 : 640)
                 .frame(maxWidth: .infinity)
             }
             .navigationTitle("초견 Pro")
@@ -83,6 +89,24 @@ struct ProPaywallView: View {
         }
     }
 
+    /// 값을 고르고 사는 칸 (이미 Pro 면 그 사실).
+    @ViewBuilder
+    private var offer: some View {
+        if pro.hasPro {
+            Label("초견 Pro 를 쓰고 있어요. 고마워요.", systemImage: "checkmark.seal.fill")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(.tint)   // 앱 색. 새 디자인에서는 먹색 틴트를 따른다
+        } else {
+            plans
+        }
+        if let message = pro.failureMessage, !pro.products.isEmpty {
+            Label(message, systemImage: "exclamationmark.triangle")
+                .font(.body)
+                .foregroundStyle(Color("OrangeText"))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
     // MARK: 머리
 
     private var header: some View {
@@ -92,7 +116,10 @@ struct ProPaywallView: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if let highlight, !pro.hasPro {
-                Label("\(highlight.title) 무료 체험 \(ProFeature.freeUses)번을 모두 썼어요.",
+                // 막 해낸 직후에는 해낸 것을 먼저 말하고 이어서 권한다. 막혀서 왔으면 다 썼다고 말한다.
+                Label(cameAfterLastFree
+                      ? "방금 \(highlight.title) 무료 체험 \(ProFeature.freeUses)번을 모두 해냈어요. Pro 면 횟수 걱정 없이 이어서 쓸 수 있어요."
+                      : "\(highlight.title) 무료 체험 \(ProFeature.freeUses)번을 모두 썼어요.",
                       systemImage: highlight.systemImage)
                     .font(.body.weight(.semibold))
                     .foregroundStyle(.tint)   // 앱 색. 새 디자인에서는 먹색 틴트를 따른다
@@ -106,7 +133,7 @@ struct ProPaywallView: View {
     private var comparison: some View {
         Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 10) {
             GridRow {
-                Text("기능")
+                Text("기능").frame(maxWidth: .infinity, alignment: .leading)
                 Text("무료").gridColumnAlignment(.center)
                 Text("Pro").gridColumnAlignment(.center)
             }
@@ -126,6 +153,7 @@ struct ProPaywallView: View {
     private func freeRow(_ title: LocalizedStringKey) -> some View {
         GridRow {
             Text(title).fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
             check
             check
         }
@@ -140,6 +168,7 @@ struct ProPaywallView: View {
                            comment: "Paywall comparison: free column for a Pro feature. %lld = number of free tries")
         return GridRow {
             Text(feature.title).fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
             Text(trial).foregroundStyle(.secondary).multilineTextAlignment(.center)
             check
         }
@@ -154,7 +183,8 @@ struct ProPaywallView: View {
         Image(systemName: "checkmark")
             .font(.body.weight(.bold))
             .foregroundStyle(.tint)   // 앱 색. 새 디자인에서는 먹색 틴트를 따른다
-            .frame(minWidth: 44)
+            // 칸 너비를 정해 두고 남는 너비는 기능 이름 칸에 준다. 셋이 똑같이 나누면 이름이 여러 줄로 꺾인다.
+            .frame(width: 44)
     }
 
     // MARK: 요금제

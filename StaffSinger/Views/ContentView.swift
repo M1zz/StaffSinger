@@ -566,7 +566,7 @@ struct ContentView: View {
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(1.5))
             guard paywallFeature == nil, !showGraduation, !showDictation, omrMessage == nil else { return }
-            paywallReason = feature.rawValue + "_lastFree"
+            paywallReason = feature.rawValue + ProPaywallView.lastFreeSuffix
             paywallFeature = feature
         }
     }
