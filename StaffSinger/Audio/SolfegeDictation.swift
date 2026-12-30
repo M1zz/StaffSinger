@@ -365,7 +365,7 @@ final class SolfegeDictation: ObservableObject {
         }
         notes = placed
         phase = placed.isEmpty
-            ? .failed(String(localized: "\"\(heard)\" — 여기서 계이름을 찾지 못했습니다.\n도 레 미 파 솔 라 시 로 말해 주세요."))
+            ? .failed(String(localized: "\"\(heard)\"에서 계이름을 찾지 못했습니다.\n도 레 미 파 솔 라 시 로 말해 주세요."))
             : .done(noteCount: placed.count)
     }
 

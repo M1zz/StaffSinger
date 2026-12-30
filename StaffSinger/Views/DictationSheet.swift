@@ -57,21 +57,25 @@ struct DictationSheet: View {
 
     // MARK: - Take
 
+    /// 글이 본문 크기라 가로로 누운 아이폰에서는 예시와 버튼이 한 화면에 다 들어가지 않는다.
+    /// 위쪽은 스크롤하고 말하기 버튼은 늘 아래에 붙여 둔다.
     private var takeColumn: some View {
-        VStack(spacing: 16) {
-            statusView
-                // 받아쓰기가 실패했을 때만 살짝 흔든다.
-                .leeoShake(trigger: dictation.phase, when: { if case .failed = dictation.phase { true } else { false } }())
-            recordButton
-            if !dictation.heard.isEmpty {
-                heardStrip
+        ScrollView {
+            VStack(spacing: 16) {
+                statusView
+                    // 받아쓰기가 실패했을 때만 살짝 흔든다.
+                    .leeoShake(trigger: dictation.phase, when: { if case .failed = dictation.phase { true } else { false } }())
+                if !dictation.heard.isEmpty {
+                    heardStrip
+                }
+                if !dictation.notes.isEmpty {
+                    resultStrip
+                }
             }
-            if !dictation.notes.isEmpty {
-                resultStrip
-            }
-            Spacer(minLength: 0)
+            .frame(maxWidth: .infinity)
         }
-        .frame(maxWidth: .infinity)
+        .scrollBounceBehavior(.basedOnSize)
+        .safeAreaInset(edge: .bottom, spacing: 12) { recordButton }
     }
 
     /// The big centrepiece: a count-in number while counting, a level-style
@@ -88,7 +92,7 @@ struct DictationSheet: View {
                     .font(.system(size: 72, weight: .bold, design: .rounded))
                     .foregroundColor(accent)
                     .contentTransition(.numericText())
-                Text("준비").font(.subheadline).foregroundColor(.secondary)
+                Text("준비").font(.body).foregroundColor(.secondary)
             }
             .frame(height: 110)
             .accessibilityElement(children: .combine)
@@ -103,7 +107,7 @@ struct DictationSheet: View {
                 Text(dictation.grid == .spoken
                      ? String(localized: "듣는 중 · 다 읽으면 멈추기를 누르세요")
                      : String(localized: "\(measureLabel(for: beat)) · 듣는 중"))
-                    .font(.subheadline).foregroundColor(.secondary)
+                    .font(.body).foregroundColor(.secondary)
             }
             .frame(height: 110)
 
@@ -123,7 +127,7 @@ struct DictationSheet: View {
                     .font(.system(size: 34)).foregroundColor(newDesign ? InkPalette.ink : .orange)
                     .accessibilityHidden(true)
                 Text(message)
-                    .font(.footnote)
+                    .font(.body)
                     .multilineTextAlignment(.center)
                     .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -141,11 +145,11 @@ struct DictationSheet: View {
             Text(spoken
                  ? String(localized: "악보를 소리 내어 읽어 주세요. 계이름을 말하고, 이어서 음 길이를 말합니다.")
                  : String(localized: "메트로놈 네 박을 세고 나면, 박에 맞춰 계이름을 말하세요."))
-                .font(.subheadline).multilineTextAlignment(.center)
+                .font(.body).multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             VStack(spacing: 2) {
                 Text("이 악보는 이렇게 읽어요", comment: "Heading above the worked example in solfège dictation")
-                    .font(.caption.weight(.semibold)).foregroundColor(.secondary)
+                    .font(.body.weight(.semibold)).foregroundColor(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 ExampleScore(spoken: spoken, wordColor: accent)
             }
@@ -158,7 +162,7 @@ struct DictationSheet: View {
                           comment: "How to read a score aloud, with lengths in words, in solfège dictation")
                  : String(localized: "박마다 한 음씩, 8분음표 둘은 한 박에 두 번 말해요. 긴 음은 한 번만 말하고, 쉬는 곳은 \"쉼\"이라고 말해요.",
                           comment: "How to read the worked example aloud in solfège dictation"))
-                .font(.caption).foregroundColor(.secondary)
+                .font(.body).foregroundColor(.secondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             }
@@ -188,7 +192,7 @@ struct DictationSheet: View {
     /// to look when a note comes out wrong.
     private var heardStrip: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("들은 말").font(.caption).foregroundColor(.secondary)
+            Text("들은 말").font(.body).foregroundColor(.secondary)
             Text(dictation.heard)
                 .font(.body)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -208,7 +212,7 @@ struct DictationSheet: View {
                     Text("누르면 길이를 바꿀 수 있어요", comment: "Hint beside the dictated notes: tap one to change its length")
                 }
             }
-            .font(.caption).foregroundColor(.secondary)
+            .font(.body).foregroundColor(.secondary)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 6) {
                     ForEach(dictation.notes) { note in
@@ -228,10 +232,10 @@ struct DictationSheet: View {
     private func chip(_ note: ScoreNote) -> some View {
         VStack(spacing: 1) {
             Text(note.isRest ? String(localized: "쉼", comment: "A rest in the dictated-notes strip") : note.pitch.label)
-                .font(.subheadline.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundColor(.primary)
             Text(note.durationLabel)
-                .font(.caption2).foregroundColor(.secondary)
+                .font(.body).foregroundColor(.secondary)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel((note.isRest ? String(localized: "쉼표") : note.pitch.accessibilityLabel)
@@ -279,7 +283,7 @@ struct DictationSheet: View {
                     .foregroundStyle(.secondary)
             }
             VStack(alignment: .leading, spacing: 6) {
-                Text("음 길이").font(.subheadline.weight(.semibold))
+                Text("음 길이").font(.body.weight(.semibold))
                 Picker("음 길이", selection: $dictation.grid) {
                     ForEach(SpokenSolfege.Grid.allCases) { grid in
                         Text(grid.label).tag(grid)
@@ -290,7 +294,7 @@ struct DictationSheet: View {
                 Text(dictation.grid == .spoken
                      ? String(localized: "계이름 뒤에 음 길이를 말합니다. 메트로놈 없이 편한 속도로 읽으세요.")
                      : String(localized: "말한 시점을 가장 가까운 \(dictation.grid.label)음표 자리로 맞춥니다."))
-                    .font(.caption).foregroundColor(.secondary)
+                    .font(.body).foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -298,14 +302,14 @@ struct DictationSheet: View {
             VStack(alignment: .leading, spacing: 6) {
                 Stepper("시작 옥타브  \(dictation.baseOctave)옥",
                         value: $dictation.baseOctave, in: 2...6)
-                    .font(.subheadline)
+                    .font(.body)
                 Toggle("옥타브 자동 맞춤", isOn: $dictation.autoOctave)
-                    .font(.subheadline)
+                    .font(.body)
                 if !newDesign {
                 Text(dictation.autoOctave
                      ? String(localized: "앞 음과 가까운 옥타브를 고릅니다. \"시 도\"가 반음 위로 올라갑니다.")
                      : String(localized: "모든 음이 시작 옥타브에 들어갑니다."))
-                    .font(.caption).foregroundColor(.secondary)
+                    .font(.body).foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -313,7 +317,7 @@ struct DictationSheet: View {
             Divider()
 
             VStack(alignment: .leading, spacing: 5) {
-                Text("잘 되게 하려면").font(.caption.weight(.semibold))
+                Text("잘 되게 하려면").font(.body.weight(.semibold))
                 if dictation.grid != .spoken {
                     tip("이어폰을 쓰면 메트로놈이 마이크에 섞이지 않습니다")
                     tip("한 음씩 또박또박, 박에 딱 맞춰 말하세요")
@@ -330,8 +334,8 @@ struct DictationSheet: View {
 
     private func tip(_ text: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 5) {
-            Text("·").font(.caption).foregroundColor(.secondary)
-            Text(text).font(.caption).foregroundColor(.secondary)
+            Text("·").font(.body).foregroundColor(.secondary)
+            Text(text).font(.body).foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }

@@ -1,49 +1,49 @@
 {
   "sourceLanguage" : "ko",
   "strings" : {
-    "\"%@\" — 여기서 계이름을 찾지 못했습니다.\n도 레 미 파 솔 라 시 로 말해 주세요." : {
+    "\"%@\"에서 계이름을 찾지 못했습니다.\n도 레 미 파 솔 라 시 로 말해 주세요." : {
       "comment" : "Dictation error; %@ = what was heard",
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "\"%@\" — 여기서 계이름을 찾지 못했습니다.\n도 레 미 파 솔 라 시 로 말해 주세요."
+            "value" : "\"%@\"에서 계이름을 찾지 못했습니다.\n도 레 미 파 솔 라 시 로 말해 주세요."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "\"%@\" — no note names found in that.\nPlease say do re mi fa sol la ti."
+            "value" : "\"%@\": no note names found in that.\nPlease say do re mi fa sol la ti."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "\"%@\" — no note names found in that.\nPlease say do re mi fa sol la ti."
+            "value" : "\"%@\": no note names found in that.\nPlease say do re mi fa sol la ti."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“%@”——其中没有找到唱名。\n请用英语说 do re mi fa sol la ti。"
+            "value" : "“%@”中没有找到唱名。\n请用英语说 do re mi fa sol la ti。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「%@」——其中沒有找到唱名。\n請用英語說 do re mi fa sol la ti。"
+            "value" : "「%@」中沒有找到唱名。\n請用英語說 do re mi fa sol la ti。"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「%@」——ここから階名が見つかりませんでした。\n英語で do re mi fa sol la ti と言ってください。"
+            "value" : "「%@」から階名が見つかりませんでした。\n英語で do re mi fa sol la ti と言ってください。"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«%@» — здесь не найдено названий нот.\nПроизносите по-английски: do re mi fa sol la ti."
+            "value" : "«%@»: здесь не найдено названий нот.\nПроизносите по-английски: do re mi fa sol la ti."
           }
         },
         "es" : {
@@ -55,7 +55,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "„%@“ – darin wurden keine Notennamen gefunden.\nSprich auf Englisch do re mi fa sol la ti."
+            "value" : "„%@“: Darin wurden keine Notennamen gefunden.\nSprich auf Englisch do re mi fa sol la ti."
           }
         },
         "fr" : {
@@ -79,73 +79,73 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“%@” — ไม่พบชื่อตัวโน้ตในนี้\nโปรดพูดเป็นภาษาอังกฤษว่า do re mi fa sol la ti"
+            "value" : "“%@” ไม่พบชื่อตัวโน้ตในนี้\nโปรดพูดเป็นภาษาอังกฤษว่า do re mi fa sol la ti"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "\"%@\" — không tìm thấy tên nốt nào.\nHãy đọc bằng tiếng Anh: do re mi fa sol la ti."
+            "value" : "\"%@\": không tìm thấy tên nốt nào.\nHãy đọc bằng tiếng Anh: do re mi fa sol la ti."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "„%@“ – nebyly nalezeny žádné názvy not.\nŘíkejte anglicky do re mi fa sol la ti."
+            "value" : "„%@“: nebyly nalezeny žádné názvy not.\nŘíkejte anglicky do re mi fa sol la ti."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“%@” – der blev ikke fundet nogen nodenavne.\nSig do re mi fa sol la ti på engelsk."
+            "value" : "“%@”: der blev ikke fundet nogen nodenavne.\nSig do re mi fa sol la ti på engelsk."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«%@» — δεν βρέθηκαν ονόματα νοτών.\nΠείτε στα αγγλικά do re mi fa sol la ti."
+            "value" : "«%@»: δεν βρέθηκαν ονόματα νοτών.\nΠείτε στα αγγλικά do re mi fa sol la ti."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "”%@” – nuottien nimiä ei löytynyt.\nSano englanniksi do re mi fa sol la ti."
+            "value" : "”%@”: nuottien nimiä ei löytynyt.\nSano englanniksi do re mi fa sol la ti."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "\"%@\" — tidak ditemukan nama nada.\nUcapkan dalam bahasa Inggris: do re mi fa sol la ti."
+            "value" : "\"%@\": tidak ditemukan nama nada.\nUcapkan dalam bahasa Inggris: do re mi fa sol la ti."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«%@» – fant ingen notenavn her.\nSi do re mi fa sol la ti på engelsk."
+            "value" : "«%@»: fant ingen notenavn her.\nSi do re mi fa sol la ti på engelsk."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‘%@’ – hierin zijn geen nootnamen gevonden.\nZeg in het Engels do re mi fa sol la ti."
+            "value" : "‘%@’: hierin zijn geen nootnamen gevonden.\nZeg in het Engels do re mi fa sol la ti."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "„%@” – nie znaleziono tu nazw nut.\nMów po angielsku: do re mi fa sol la ti."
+            "value" : "„%@”: nie znaleziono tu nazw nut.\nMów po angielsku: do re mi fa sol la ti."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "”%@” – inga notnamn hittades.\nSäg do re mi fa sol la ti på engelska."
+            "value" : "”%@”: inga notnamn hittades.\nSäg do re mi fa sol la ti på engelska."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "\"%@\" — burada nota adı bulunamadı.\nİngilizce olarak \"do re mi fa sol la ti\" de."
+            "value" : "\"%@\": burada nota adı bulunamadı.\nİngilizce olarak \"do re mi fa sol la ti\" de."
           }
         },
         "ar" : {
@@ -2369,7 +2369,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Начинайте сразу — голосом через Siri или быстрой командой."
+            "value" : "Начинайте сразу: голосом через Siri или быстрой командой."
           }
         },
         "es" : {
@@ -3456,7 +3456,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нажмите клавишу — нота появится на стане и сразу прозвучит. Запишите три ноты."
+            "value" : "Нажмите клавишу, и нота появится на стане и сразу прозвучит. Запишите три ноты."
           }
         },
         "es" : {
@@ -4076,7 +4076,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Распознавание английской речи на устройстве не готово.\nВключите английский в «Настройки ▸ Основные ▸ Клавиатура ▸ Диктовка» — нужные файлы загрузятся."
+            "value" : "Распознавание английской речи на устройстве не готово.\nВключите английский в «Настройки ▸ Основные ▸ Клавиатура ▸ Диктовка», и нужные файлы загрузятся."
           }
         },
         "es" : {
@@ -4697,7 +4697,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Коснитесь стана — и сразу услышите этот звук. Ведите палец вверх или вниз, чтобы сменить высоту. Поставьте три ноты."
+            "value" : "Коснитесь стана, и сразу услышите этот звук. Ведите палец вверх или вниз, чтобы сменить высоту. Поставьте три ноты."
           }
         },
         "es" : {
@@ -13998,7 +13998,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ненавязчивые подсказки о полезных функциях — в нужный момент."
+            "value" : "Ненавязчивые подсказки о полезных функциях в нужный момент."
           }
         },
         "es" : {
@@ -14010,7 +14010,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dezente Hinweise auf nützliche Funktionen – genau dann, wenn du sie brauchst."
+            "value" : "Dezente Hinweise auf nützliche Funktionen, genau dann, wenn du sie brauchst."
           }
         },
         "fr" : {
@@ -14630,7 +14630,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deine Partitur bleibt, wie du sie verlassen hast – auch wenn die App geschlossen wird."
+            "value" : "Deine Partitur bleibt, wie du sie verlassen hast, auch wenn die App geschlossen wird."
           }
         },
         "fr" : {
@@ -15703,7 +15703,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нажмите и удерживайте нотный стан, выберите высоту и отпустите — нота добавится"
+            "value" : "Нажмите и удерживайте нотный стан, выберите высоту и отпустите: нота добавится"
           }
         },
         "es" : {
@@ -28864,7 +28864,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сфотографируйте ноты — и каждая нота на снимке подсветится, когда зазвучит. Неверно прочитанную ноту можно исправить прямо на месте."
+            "value" : "Сфотографируйте ноты, и каждая нота на снимке подсветится, когда зазвучит. Неверно прочитанную ноту можно исправить прямо на месте."
           }
         },
         "es" : {
@@ -28876,7 +28876,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fotografiere gedruckte Noten – jede Note leuchtet beim Abspielen auf dem Foto auf. Falsch erkannte Noten korrigierst du direkt an Ort und Stelle."
+            "value" : "Fotografiere gedruckte Noten, und jede Note leuchtet beim Abspielen auf dem Foto auf. Falsch erkannte Noten korrigierst du direkt an Ort und Stelle."
           }
         },
         "fr" : {
@@ -29222,13 +29222,13 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nemusíte se trefovat do rámečku – aplikace noty sama najde, narovná a přečte."
+            "value" : "Nemusíte se trefovat do rámečku, aplikace noty sama najde, narovná a přečte."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Noderne behøver ikke at passe ind i en ramme – appen finder siden og retter den op for dig."
+            "value" : "Noderne behøver ikke at passe ind i en ramme. Appen finder siden og retter den op for dig."
           }
         },
         "el" : {
@@ -29252,7 +29252,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Notene trenger ikke å passe inn i en ramme – appen finner siden og retter den opp for deg."
+            "value" : "Notene trenger ikke å passe inn i en ramme. Appen finner siden og retter den opp for deg."
           }
         },
         "nl" : {
@@ -29264,13 +29264,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bez dopasowywania do ramki – aplikacja sama znajdzie nuty i je wyprostuje."
+            "value" : "Bez dopasowywania do ramki, aplikacja sama znajdzie nuty i je wyprostuje."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingen ram behövs – appen hittar sidan och rätar upp den åt dig."
+            "value" : "Ingen ram behövs. Appen hittar sidan och rätar upp den åt dig."
           }
         },
         "tr" : {
@@ -29484,7 +29484,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Приложение будет распознавать больше видов нотных записей — и точнее."
+            "value" : "Приложение будет распознавать больше видов нотных записей, и точнее."
           }
         },
         "es" : {
@@ -29496,7 +29496,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erkennt mehr Arten von Noten – und das genauer."
+            "value" : "Erkennt mehr Arten von Noten, und das genauer."
           }
         },
         "fr" : {
@@ -29794,7 +29794,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пойте по нотам — и для каждой ноты увидите, попали ли вы, взяли выше или ниже."
+            "value" : "Пойте по нотам, и для каждой ноты увидите, попали ли вы, взяли выше или ниже."
           }
         },
         "es" : {
@@ -29949,7 +29949,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Трудные такты — медленно"
+            "value" : "Трудные такты медленно"
           }
         },
         "es" : {
@@ -30104,7 +30104,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Можно будет выбрать трудный такт и слушать его по кругу — медленнее, но на той же высоте."
+            "value" : "Можно будет выбрать трудный такт и слушать его по кругу: медленнее, но на той же высоте."
           }
         },
         "es" : {
@@ -30116,7 +30116,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wähle einen schwierigen Takt und hör ihn langsamer in Dauerschleife – bei gleicher Tonhöhe."
+            "value" : "Wähle einen schwierigen Takt und hör ihn langsamer in Dauerschleife, bei gleicher Tonhöhe."
           }
         },
         "fr" : {
@@ -31189,7 +31189,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отмена, повторный ввод с клавиатуры или напев нужной ноты — ошибки исправляются быстро."
+            "value" : "Отмена, повторный ввод с клавиатуры или напев нужной ноты: ошибки исправляются быстро."
           }
         },
         "es" : {
@@ -31201,7 +31201,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Widerrufen, auf den Tasten neu spielen oder die richtige Note summen – Fehler sind schnell behoben."
+            "value" : "Widerrufen, auf den Tasten neu spielen oder die richtige Note summen: Fehler sind schnell behoben."
           }
         },
         "fr" : {
@@ -31237,7 +31237,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Krok zpět, nové zahrání na klaviatuře nebo zabroukání správné noty – a chyba je hned opravená."
+            "value" : "Krok zpět, nové zahrání na klaviatuře nebo zabroukání správné noty, a chyba je hned opravená."
           }
         },
         "da" : {
@@ -31995,7 +31995,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Говорите «do re mi» — ноты запишутся сами."
+            "value" : "Говорите «do re mi», и ноты запишутся сами."
           }
         },
         "sv" : {
@@ -33793,7 +33793,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Назовите ноты — и они запишутся. Сфотографируйте ноты — и они заполнятся. Выберите подписку на год или покупку навсегда."
+            "value" : "Назовите ноты, и они запишутся. Сфотографируйте ноты, и они заполнятся. Выберите подписку на год или покупку навсегда."
           }
         },
         "es" : {
@@ -37105,7 +37105,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подписка продлевается автоматически по той же цене, если не отменить её не позднее чем за 24 часа до конца периода; оплата списывается с Аккаунта Apple. Если вы впервые оформляете годовую подписку, первый год оплачивается по сниженной цене, а дальше она продлевается по обычной. Управлять подпиской и отменять её можно в настройках учётной записи App Store. Покупка навсегда — это разовый платёж, а не подписка."
+            "value" : "Подписка продлевается автоматически по той же цене, если не отменить её не позднее чем за 24 часа до конца периода; оплата списывается с Аккаунта Apple. Если вы впервые оформляете годовую подписку, первый год оплачивается по сниженной цене, а дальше она продлевается по обычной. Управлять подпиской и отменять её можно в настройках учётной записи App Store. Покупка навсегда оплачивается один раз, это не подписка."
           }
         },
         "es" : {
@@ -38571,7 +38571,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На каждую долю — одна нота; две восьмые произносите за одну долю. Длинную ноту называйте один раз, а паузу — «rest»."
+            "value" : "На каждую долю приходится одна нота; две восьмые произносите за одну долю. Длинную ноту называйте один раз, а паузу словом «rest»."
           }
         },
         "sv" : {
@@ -39343,7 +39343,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Для паузы скажите «quarter rest», для ноты с точкой — «do dotted quarter». Можно назвать только ноты, а длительности задать потом."
+            "value" : "Для паузы скажите «quarter rest», для ноты с точкой «do dotted quarter». Можно назвать только ноты, а длительности задать потом."
           }
         },
         "sv" : {

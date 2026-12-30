@@ -16,7 +16,7 @@ https://m1zz.github.io/StaffSinger/
 
 ### 이름
 
-초견 - 시창 청음 · 계이름 연습
+초견: 시창 청음 · 계이름 연습
 
 ### 부제
 
@@ -374,7 +374,7 @@ StaffSinger: чтение с листа
 
 ### 설명
 
-Незнакомые ноты не нужно считать в уме — их можно услышать.
+Незнакомые ноты не нужно считать в уме: их можно услышать.
 StaffSinger переносит трудные два такта на нотный стан и играет их с точным ритмом и высотой звука.
 
 Нажимайте на стан или на клавиши
@@ -387,15 +387,15 @@ StaffSinger переносит трудные два такта на нотны�
 Если поставить ноты на одну долю, получится аккорд; музыку можно разделить на голоса. Поддерживаются ключевые знаки, а также скрипичный, альтовый и басовый ключи.
 
 Сольфеджио под диктовку
-Называйте ноты в такт метроному — они появятся на стане. Если говорить точно в долю, запишется и ритм. Произносите по-английски do re mi fa sol la ti — речь обрабатывается только на вашем устройстве.
+Называйте ноты в такт метроному, и они появятся на стане. Если говорить точно в долю, запишется и ритм. Произносите по-английски do re mi fa sol la ti. Речь обрабатывается только на вашем устройстве.
 
 Опорное фото
 Сфотографируйте ноты, по которым играете, и держите снимок на экране, пока переписываете их.
 
-Пригодится в хоре, на уроках музыки и при подготовке к поступлению в музыкальное училище — везде, где нужно быстро читать ноты.
+Пригодится в хоре, на уроках музыки и при подготовке к поступлению в музыкальное училище: везде, где нужно быстро читать ноты.
 
 Подписки
-StaffSinger Pro — подписка с автопродлением. Оплата списывается с вашего Аккаунта Apple, и подписка продлевается, если не отменить её минимум за 24 часа до конца периода. Управлять подпиской и отменить её можно в Настройках.
+StaffSinger Pro оформляется как подписка с автопродлением. Оплата списывается с вашего Аккаунта Apple, и подписка продлевается, если не отменить её минимум за 24 часа до конца периода. Управлять подпиской и отменить её можно в Настройках.
 Условия использования (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Политика конфиденциальности: https://m1zz.github.io/StaffSinger/ru/privacy.html
 
@@ -506,7 +506,7 @@ Sprich die Notennamen im Takt des Metronoms, und sie landen als Noten im Notensy
 Referenzfoto
 Fotografiere die Noten, nach denen du spielst, und lass sie beim Abschreiben zum Vergleichen auf dem Bildschirm.
 
-Immer dabei für Chor, Instrumentalunterricht oder die Vorbereitung auf die Musikhochschule – überall, wo du schnell Noten lesen musst.
+Immer dabei für Chor, Instrumentalunterricht oder die Vorbereitung auf die Musikhochschule: überall, wo du schnell Noten lesen musst.
 
 Abonnements
 StaffSinger Pro ist ein sich automatisch verlängerndes Abo. Die Zahlung erfolgt über deinen Apple Account. Das Abo verlängert sich, sofern du nicht mindestens 24 Stunden vor Ablauf des Zeitraums kündigst. Verwalten oder kündigen kannst du jederzeit in den Einstellungen.
@@ -848,7 +848,7 @@ Solfeggio diktát
 Referenční foto
 Vyfoťte partituru, kterou čtete, a nechte ji na obrazovce, abyste ji mohli při přepisu porovnávat.
 
-Mějte ho po ruce pro sbor, hodiny hry na nástroj nebo přípravu na přijímačky na konzervatoř – kdykoli potřebujete rychle číst noty.
+Mějte ho po ruce pro sbor, hodiny hry na nástroj nebo přípravu na přijímačky na konzervatoř, kdykoli potřebujete rychle číst noty.
 
 Předplatné
 StaffSinger Pro je automaticky obnovované předplatné. Platba se strhává z vašeho Apple účtu a předplatné se obnoví, pokud ho nezrušíte alespoň 24 hodin před koncem období. Spravovat nebo zrušit ho můžete kdykoli v Nastavení.
@@ -905,7 +905,7 @@ Sig nodenavnene i takt med metronomen, så havner de som noder på nodelinjerne.
 Referencebillede
 Tag et billede af de noder, du læser, og lad det stå på skærmen, så du kan sammenligne, mens du skriver af.
 
-Praktisk at have ved hånden til kor, instrumentundervisning eller optagelsesprøver til musikuddannelser – når som helst du hurtigt skal læse noder.
+Praktisk at have ved hånden til kor, instrumentundervisning eller optagelsesprøver til musikuddannelser, når som helst du hurtigt skal læse noder.
 
 Abonnementer
 StaffSinger Pro er et abonnement, der fornyes automatisk. Betalingen trækkes på din Apple-konto, og abonnementet fornyes, medmindre du opsiger det mindst 24 timer før perioden slutter. Administrer eller opsig når som helst i Indstillinger.
@@ -1019,7 +1019,7 @@ Sano nuottien nimet metronomin tahtiin, niin ne päätyvät nuoteiksi viivastoll
 Vertailukuva
 Ota kuva nuotista, jota luet, ja pidä se näytöllä vertailua varten kopioidessasi.
 
-Hyvä apu kuorossa, soitontunneilla ja musiikkioppilaitoksen pääsykokeisiin valmistautuessa – aina kun nuotteja pitää lukea nopeasti.
+Hyvä apu kuorossa, soitontunneilla ja musiikkioppilaitoksen pääsykokeisiin valmistautuessa, aina kun nuotteja pitää lukea nopeasti.
 
 Tilaukset
 StaffSinger Pro on automaattisesti uusiutuva tilaus. Maksu veloitetaan Apple-tililtäsi, ja tilaus uusiutuu, ellei sitä peruta vähintään 24 tuntia ennen jakson päättymistä. Hallitse tai peru tilaus milloin tahansa Asetuksissa.
@@ -1076,7 +1076,7 @@ Sebutkan nama nada sesuai irama metronom, lalu nada masuk ke paranada sebagai no
 Foto referensi
 Potret partitur yang sedang kamu baca dan biarkan di layar untuk dibandingkan saat menyalin.
 
-Simpan di dekatmu untuk paduan suara, les alat musik, atau persiapan ujian masuk jurusan musik – kapan pun kamu perlu membaca not dengan cepat.
+Simpan di dekatmu untuk paduan suara, les alat musik, atau persiapan ujian masuk jurusan musik, kapan pun kamu perlu membaca not dengan cepat.
 
 Langganan
 StaffSinger Pro adalah langganan yang diperpanjang otomatis. Pembayaran ditagihkan ke Akun Apple Anda dan langganan diperpanjang kecuali dibatalkan paling lambat 24 jam sebelum periode berakhir. Kelola atau batalkan kapan saja di Pengaturan.
@@ -1133,7 +1133,7 @@ Si notenavnene i takt med metronomen, så havner de som noter på notesystemet. 
 Referansebilde
 Ta bilde av notene du leser, og la det stå på skjermen så du kan sammenligne mens du skriver av.
 
-Praktisk å ha ved hånden til kor, instrumentundervisning eller opptaksprøver til musikkutdanning – når som helst du raskt må lese noter.
+Praktisk å ha ved hånden til kor, instrumentundervisning eller opptaksprøver til musikkutdanning, når som helst du raskt må lese noter.
 
 Abonnementer
 StaffSinger Pro er et abonnement som fornyes automatisk. Betalingen belastes Apple-kontoen din, og abonnementet fornyes med mindre du sier det opp minst 24 timer før perioden er over. Administrer eller si opp når som helst i Innstillinger.
@@ -1190,7 +1190,7 @@ Zeg de nootnamen op de maat van de metronoom en ze komen als noten op de notenba
 Referentiefoto
 Maak een foto van de partituur die je leest en laat die op het scherm staan om te vergelijken terwijl je overschrijft.
 
-Handig bij de hand voor koor, instrumentles of de voorbereiding op een toelatingsexamen voor het conservatorium – wanneer je maar snel noten moet lezen.
+Handig bij de hand voor koor, instrumentles of de voorbereiding op een toelatingsexamen voor het conservatorium, wanneer je maar snel noten moet lezen.
 
 Abonnementen
 StaffSinger Pro is een automatisch verlengend abonnement. De betaling loopt via je Apple Account en het abonnement wordt verlengd, tenzij je minstens 24 uur voor het einde van de periode opzegt. Beheer of zeg op wanneer je wilt in Instellingen.
@@ -1247,7 +1247,7 @@ Mów nazwy nut w rytm metronomu, a trafią na pięciolinię jako nuty. Gdy mówi
 Zdjęcie referencyjne
 Zrób zdjęcie czytanej partytury i zostaw je na ekranie, aby porównywać podczas przepisywania.
 
-Miej go pod ręką na próbie chóru, lekcjach gry na instrumencie czy podczas przygotowań do egzaminów do szkoły muzycznej – kiedy tylko musisz szybko czytać nuty.
+Miej go pod ręką na próbie chóru, lekcjach gry na instrumencie czy podczas przygotowań do egzaminów do szkoły muzycznej, kiedy tylko musisz szybko czytać nuty.
 
 Subskrypcje
 StaffSinger Pro to subskrypcja odnawiana automatycznie. Opłata jest pobierana z Twojego konta Apple, a subskrypcja odnawia się, jeśli nie anulujesz jej co najmniej 24 godziny przed końcem okresu. Zarządzaj subskrypcją lub anuluj ją w dowolnej chwili w Ustawieniach.
@@ -1304,7 +1304,7 @@ Säg notnamnen i takt med metronomen så hamnar de som noter på notsystemet. Pr
 Referensfoto
 Ta ett foto av noterna du läser och låt det ligga kvar på skärmen så att du kan jämföra medan du skriver av.
 
-Bra att ha nära till hands för kören, instrumentlektionerna eller antagningsproven till musikutbildning – när du snabbt behöver läsa noter.
+Bra att ha nära till hands för kören, instrumentlektionerna eller antagningsproven till musikutbildning, när du snabbt behöver läsa noter.
 
 Prenumerationer
 StaffSinger Pro är en prenumeration som förnyas automatiskt. Betalningen dras från ditt Apple-konto och prenumerationen förnyas om du inte avslutar den minst 24 timmar innan perioden slutar. Hantera eller avsluta när som helst i Inställningar.

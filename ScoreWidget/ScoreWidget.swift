@@ -74,10 +74,10 @@ struct ScoreWidgetView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text("오늘의 두 마디").font(.subheadline.weight(.semibold))
+                Text("오늘의 두 마디").font(.body.weight(.semibold))
                 Spacer()
                 Button(intent: PlayDailyBarsIntent(bars)) {
-                    Label("재생", systemImage: "play.fill").font(.subheadline.weight(.semibold))
+                    Label("재생", systemImage: "play.fill").font(.body.weight(.semibold))
                 }
                 .tint(scheme == .dark ? Color(red: 0.506, green: 0.663, blue: 0.906) : Color(red: 0.129, green: 0.345, blue: 0.69))
             }

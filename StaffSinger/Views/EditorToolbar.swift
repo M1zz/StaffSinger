@@ -44,7 +44,7 @@ struct EditorToolbar: View {
                 } label: {
                     Label("화음", systemImage: vm.chordMode
                           ? "square.stack.3d.up.fill" : "square.stack.3d.up")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .padding(.horizontal, 12).padding(.vertical, 9)
                         .background(vm.chordMode ? Color.indigo.opacity(0.2) : Color(.systemGray6))
                         .foregroundColor(vm.chordMode ? .indigo : .primary)
@@ -90,7 +90,7 @@ struct EditorToolbar: View {
         let key = vm.score.keySignature
         return HStack(spacing: 8) {
             Text("조표")
-                .font(.caption.weight(.semibold)).foregroundColor(.secondary)
+                .font(.body.weight(.semibold)).foregroundColor(.secondary)
 
             // Add a flat / remove a sharp.
             keyStepButton("♭", to: key - 1, enabled: key > -7)
@@ -98,7 +98,7 @@ struct EditorToolbar: View {
 
             // Current key by name, e.g. "다장조", "사장조".
             Text(KeySignature(count: key).name)
-                .font(.subheadline.weight(.bold).monospacedDigit())   // 고정폭 글꼴엔 아랍 글자가 없다
+                .font(.body.weight(.bold).monospacedDigit())   // 고정폭 글꼴엔 아랍 글자가 없다
                 .foregroundColor(key == 0 ? .secondary : .accentColor)
                 .frame(minWidth: 86)
                 .animation(.easeOut(duration: 0.15), value: key)
@@ -245,7 +245,7 @@ struct EditorToolbar: View {
             let on = vm.activeLayer == i
             VStack(spacing: 2) {
                 Circle().fill(noteLayerColor(i)).frame(width: 12, height: 12)
-                Text("\(i + 1)").font(.caption2.weight(.bold))
+                Text("\(i + 1)").font(.body.weight(.bold))
             }
             .frame(width: 44, height: 44)
             .background(on ? Color.accentColor.opacity(0.2) : Color(.systemGray6))
@@ -265,7 +265,7 @@ struct EditorToolbar: View {
             }
         } label: {
             Text(label)
-                .font(.caption.weight(.bold))
+                .font(.body.weight(.bold))
                 .frame(width: 42, height: 38)
                 .background(Color(.systemGray6)).cornerRadius(10)
                 .foregroundColor(.primary)

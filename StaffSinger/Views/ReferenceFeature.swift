@@ -234,7 +234,7 @@ final class ApertureCameraController: UIViewController, AVCapturePhotoCaptureDel
 
         hint.text = Self.holdHint
         hint.textColor = .white
-        hint.font = .systemFont(ofSize: 15, weight: .semibold)
+        hint.font = .systemFont(ofSize: 17, weight: .semibold)
         hint.textAlignment = .center
         hint.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(hint)
@@ -740,7 +740,7 @@ struct ImageCropView: View {
 
                 VStack(spacing: 18) {
                     Text("두 마디가 칸에 꽉 차도록 손가락으로 확대·이동하세요")
-                        .font(.subheadline).foregroundColor(.white.opacity(0.85))
+                        .font(.body).foregroundColor(.white.opacity(0.85))
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 24)
 
@@ -932,7 +932,7 @@ struct ReferenceOverlay: View {
             // Experimental: read the photo into notes.
             Button(action: onTranscribe) {
                 Label("채보", systemImage: "wand.and.stars")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .labelStyle(.iconOnly)
             }
             Button { store.visible = false } label: {
@@ -952,7 +952,7 @@ struct ReferenceOverlay: View {
     private var showButton: some View {
         Button { store.visible = true } label: {
             Label("악보 사진", systemImage: "eye")
-                .font(.subheadline.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .padding(.horizontal, 12).padding(.vertical, 8)
                 .background(.ultraThinMaterial, in: Capsule())
                 .overlay(Capsule().stroke(.black.opacity(0.08), lineWidth: 1))

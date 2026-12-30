@@ -587,7 +587,7 @@ struct ContentView: View {
                         .font(.headline).lineLimit(1)
                         .accessibilityAddTraits(.isHeader)
                     Text("\(Int(vm.score.tempo)) BPM")
-                        .font(.caption).foregroundColor(.secondary)
+                        .font(.body).foregroundColor(.secondary)
                 }
                 .transition(.opacity)
             }
@@ -707,7 +707,7 @@ struct ContentView: View {
         } label: {
             Label(onUnsure ? String(localized: "맞아요") : String(localized: "확인할 음 \(count)개", locale: .app),
                   systemImage: onUnsure ? "checkmark" : "questionmark.circle")
-                .font(.subheadline.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .leeoRolling(count)
                 .foregroundColor(Color("OrangeText"))
                 .padding(.horizontal, 14)
@@ -860,19 +860,19 @@ struct ContentView: View {
                     .foregroundColor(.accentColor)
                     .accessibilityLabel(n.pitch.accessibilityLabel)
                 Text(n.durationLabel)
-                    .font(.subheadline).foregroundColor(.secondary)
+                    .font(.body).foregroundColor(.secondary)
             } else if vm.restMode {
                 Label("쉼표 모드: 원하는 길이를 누르면 쉼표가 들어갑니다", systemImage: "pause.fill")
-                    .font(.subheadline).foregroundColor(.accentColor)
+                    .font(.body).foregroundColor(.accentColor)
             } else if vm.chordMode {
                 Label("화음 모드: 선택한 음 위에 쌓입니다", systemImage: "square.stack.3d.up.fill")
-                    .font(.subheadline).foregroundColor(.indigo)
+                    .font(.body).foregroundColor(.indigo)
             } else if vm.tripletMode {
                 Text("셋잇단음표 모드: 음 3개가 한 박(또는 두 박)에 묶입니다")
-                    .font(.subheadline).foregroundColor(.accentColor)
+                    .font(.body).foregroundColor(.accentColor)
             } else {
                 Text("오선을 길게 눌러 음을 고르고 떼면 추가됩니다")
-                    .font(.subheadline).foregroundColor(.secondary)
+                    .font(.body).foregroundColor(.secondary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .center)

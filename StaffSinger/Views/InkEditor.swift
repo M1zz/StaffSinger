@@ -126,7 +126,7 @@ struct InkEditor: View {
         } label: {
             Label(audio.isPlaying ? "멈추기" : "듣기",
                   systemImage: audio.isPlaying ? "stop.fill" : "play.fill")
-                .font(.subheadline.weight(.heavy))
+                .font(.body.weight(.heavy))
                 .padding(.horizontal, 14)
                 .frame(minHeight: 44)
                 .foregroundStyle(audio.isPlaying ? InkPalette.ink : InkPalette.onSoundButton)
@@ -144,7 +144,7 @@ struct InkEditor: View {
         let keyName = KeySignature(count: key).name
         return Button { showScoreSettings = true } label: {
             Text(verbatim: "\u{2669}=\(Int(vm.score.tempo)) · \(vm.score.beatsPerMeasure)/\(vm.score.beatUnit) · \(keyName)")
-                .font(.subheadline.weight(.bold).monospacedDigit())
+                .font(.body.weight(.bold).monospacedDigit())
                 .lineLimit(1)
                 .padding(.horizontal, 12)
                 .frame(minHeight: 44)
@@ -249,7 +249,7 @@ struct InkEditor: View {
         } label: {
             Label(onUnsure ? String(localized: "맞아요") : String(localized: "확인할 음 \(count)개", locale: .app),
                   systemImage: onUnsure ? "checkmark" : "questionmark.circle")
-                .font(.subheadline.weight(.bold))
+                .font(.body.weight(.bold))
                 .lineLimit(1)
                 .padding(.horizontal, 12)
                 .frame(minHeight: 44)
@@ -381,7 +381,7 @@ struct InkEditor: View {
     /// 글자가 적힌 칸: 테두리, 켜지면 먹색 바탕에 흰 글자.
     private func textChip(_ text: Text, on: Bool) -> some View {
         text
-            .font(.subheadline.weight(.bold))
+            .font(.body.weight(.bold))
             .lineLimit(1)
             .fixedSize()
             .padding(.horizontal, 10)
@@ -446,7 +446,7 @@ private struct PlayPosition: View {
                 Text(place.countIn
                      ? String(localized: "준비")
                      : String(localized: "\(place.measure + 1)마디 \(place.beat + 1)박", locale: .app))
-                    .font(.subheadline.weight(.semibold).monospacedDigit())
+                    .font(.body.weight(.semibold).monospacedDigit())
                     .foregroundStyle(InkPalette.soft)
             }
         }
@@ -473,7 +473,7 @@ private struct BeatBar: View {
                 }
             }
             Text("메트로놈")
-                .font(.footnote.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(InkPalette.soft)
         }
         // 박은 왼쪽에서 오른쪽으로 흐른다 (악보와 같다).
