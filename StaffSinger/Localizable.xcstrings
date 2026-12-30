@@ -34062,6 +34062,162 @@
         }
       }
     },
+    "방금 %@ 무료 체험 %lld번을 모두 해냈어요. Pro 면 횟수 걱정 없이 이어서 쓸 수 있어요." : {
+      "comment" : "Paywall: shown right after the person successfully used their last free try. Acknowledge it first, then offer Pro. %1$@ = feature name, %2$lld = number of tries",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방금 %1$@ 무료 체험 %2$lld번을 모두 해냈어요. Pro 면 횟수 걱정 없이 이어서 쓸 수 있어요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You just finished all %2$lld free tries of %1$@. With Pro, keep going with no limit."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You just finished all %2$lld free tries of %1$@. With Pro, keep going with no limit."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你刚刚完成了%1$@的全部 %2$lld 次免费试用。升级 Pro 后可以不限次数继续使用。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你剛剛完成了%1$@的全部 %2$lld 次免費試用。升級 Pro 後可以不限次數繼續使用。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@の無料お試し%2$lld回、すべてやり遂げました。Proなら回数を気にせず続けられます。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы только что прошли все %2$lld бесплатные попытки «%1$@». С Pro можно продолжать без ограничений."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acabas de completar los %2$lld intentos gratis de %1$@. Con Pro puedes seguir sin límite."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast gerade alle %2$lld kostenlosen Versuche für „%1$@“ geschafft. Mit Pro machst du ohne Limit weiter."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous venez de terminer les %2$lld essais gratuits de « %1$@ ». Avec Pro, continuez sans limite."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai appena completato tutte le %2$lld prove gratuite di %1$@. Con Pro continui senza limiti."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você acabou de concluir as %2$lld tentativas grátis de %1$@. Com o Pro, continue sem limite."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คุณเพิ่งใช้สิทธิ์ทดลองฟรีของ %1$@ ครบ %2$lld ครั้ง ใช้ Pro แล้วทำต่อได้ไม่จำกัดจำนวนครั้ง"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn vừa hoàn thành cả %2$lld lần thử miễn phí của %1$@. Với Pro, bạn dùng tiếp không giới hạn."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Právě jste dokončili všechny bezplatné pokusy (%2$lld) pro funkci %1$@. S Pro můžete pokračovat bez omezení."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har lige gennemført alle %2$lld gratis forsøg med %1$@. Med Pro kan du fortsætte uden begrænsning."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Μόλις ολοκληρώσατε και τις %2$lld δωρεάν δοκιμές για: %1$@. Με το Pro συνεχίζετε χωρίς όριο."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käytit juuri kaikki %2$lld ilmaista kokeilua: %1$@. Pro-versiolla voit jatkaa rajoituksetta."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamu baru saja menyelesaikan semua %2$lld kesempatan coba gratis untuk %1$@. Dengan Pro, lanjutkan tanpa batas."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har nettopp fullført alle %2$lld gratisforsøkene med %1$@. Med Pro kan du fortsette uten begrensning."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je hebt zojuist alle %2$lld gratis pogingen voor ‘%1$@’ afgerond. Met Pro ga je onbeperkt verder."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Właśnie wykorzystano wszystkie %2$lld darmowe próby: %1$@. Z Pro możesz korzystać dalej bez limitu."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du har precis klarat alla %2$lld gratisförsök med %1$@. Med Pro kan du fortsätta utan gräns."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ için %2$lld ücretsiz denemenin hepsini az önce tamamladın. Pro ile sınırsız devam edebilirsin."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أكملت للتو كل المحاولات المجانية (%2$lld) لميزة «%1$@». مع Pro يمكنك المتابعة بلا حدود."
+          }
+        }
+      }
+    },
     "기능" : {
       "comment" : "Paywall comparison table: feature column header",
       "extractionState" : "manual",
