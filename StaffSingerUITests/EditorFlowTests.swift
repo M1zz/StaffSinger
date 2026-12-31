@@ -41,6 +41,35 @@ final class EditorFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["쉼표 모드"].exists, "음을 넣었는데 음표 도구가 닫혔다")
     }
 
+    /// 첫 안내: 재생을 눌러도 안내가 닫히지 않고 1 → 2 → 3단계로 이어진다.
+    func testOnboardingGoesThroughAllSteps() {
+        // 안내는 빈 악보에서만 1단계부터 시작한다
+        app.buttons["건반"].tap()
+        let delete = app.buttons["마지막 음 지우기"]
+        XCTAssertTrue(delete.waitForExistence(timeout: 5))
+        while delete.isEnabled { delete.tap() }
+        app.terminate()
+        app.launchArguments += ["-ForceOnboarding"]
+        app.launch()
+
+        XCTAssertTrue(app.otherElements["3단계 중 1단계"].waitForExistence(timeout: 10))
+        let next = app.buttons["다음"]
+        XCTAssertFalse(next.isEnabled, "들어 보기 전에는 '다음' 이 꺼져 있다")
+        // 안내 뒤에 깔린 편집 화면에도 재생 단추가 있다. 안내 것은 화면 가운데 아래쪽이다
+        let play = app.buttons.matching(identifier: "play.fill").allElementsBoundByIndex
+            .max { $0.frame.midY < $1.frame.midY }
+        play?.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: next)
+        waitForExpectations(timeout: 10)
+        next.tap()
+        XCTAssertTrue(app.otherElements["3단계 중 2단계"].waitForExistence(timeout: 5), "다음을 눌렀는데 2단계가 아니다")
+        // 뒤에 깔린 악보의 음자리표도 같은 이름이다. 안내 것이 훨씬 넓다
+        let clef = app.buttons.matching(identifier: "높은음자리표").allElementsBoundByIndex
+            .max { $0.frame.width < $1.frame.width }
+        clef?.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        XCTAssertTrue(app.otherElements["3단계 중 3단계"].waitForExistence(timeout: 5), "음자리표를 골랐는데 3단계가 아니다")
+    }
+
     /// 방금 넣은 음은 다음 길이를 골라도 그대로, 직접 눌러 고른 음은 바뀐다. 조표는 이름으로 나온다.
     func testLengthButtonsLeaveTheLastNoteAlone() {
         app.buttons["건반"].tap()
