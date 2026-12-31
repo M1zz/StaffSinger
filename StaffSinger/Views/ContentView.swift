@@ -268,6 +268,17 @@ struct ContentView: View {
     /// 악보 · 건반 · 떠 있는 단추. 펼친 화면에서는 악보와 참고 사진이 결과 쪽 판으로 옮겨 간다.
     private var editor: some View {
         ZStack {
+            // 설정 패널이 나와 있는 동안 연습 화면이 뒤로 물러난다.
+            practice
+                .leeoDepth(showSettings)
+
+            // Settings palette: slides in from one side over the practice screen.
+            if showSettings { settingsPanelLayer }
+        }
+    }
+
+    private var practice: some View {
+        ZStack {
             if newDesign {
                 InkEditor(vm: vm, audio: audio, hum: hum,
                           showKeyboard: $showKeyboard,
@@ -309,10 +320,6 @@ struct ContentView: View {
             if !fold.isUnfolded {
                 ReferenceOverlay(store: reference, onTranscribe: runTranscription)
             }
-
-            // Settings palette: slides in from one side, leaving the staff
-            // visible rather than covering it.
-            if showSettings { settingsPanelLayer }
         }
     }
 
@@ -468,16 +475,16 @@ struct ContentView: View {
 
     // MARK: - Settings palette
 
-    /// A light scrim (so the staff stays visible) plus the settings palette
-    /// docked to the chosen side. Tapping the staff area closes it.
+    /// The settings palette docked to the chosen side. Tapping outside closes it.
+    /// 뒤를 어둡게 하는 일은 `leeoDepth` 가 한다.
     @ViewBuilder
     private var settingsPanelLayer: some View {
         // settingsPanelOnLeft 는 화면의 실제 왼쪽이다. 아랍어(RTL)에서는 leading 이 오른쪽이라 바꿔 준다.
         let edge: Edge = settingsPanelOnLeft == (layoutDirection == .leftToRight) ? .leading : .trailing
         ZStack(alignment: edge == .leading ? .leading : .trailing) {
-            Color.black.opacity(0.1)
-                .ignoresSafeArea()
+            Color.clear
                 .contentShape(Rectangle())
+                .ignoresSafeArea()
                 .onTapGesture { showSettings = false }
                 .transition(.opacity)
                 .accessibilityHidden(true)   // 패널의 닫기 단추로 닫는다
