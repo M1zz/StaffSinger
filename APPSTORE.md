@@ -81,7 +81,7 @@ Hear the notes you write
 
 ### 키워드
 
-choral,melody,compose,score writer,singing,composer,playback,staff paper,music writing,choir,solfa
+solfege,choir,practice,sheet,music,player,notation,score,writer,piano,singing,staff,melody,playback
 
 ### 프로모션 텍스트
 
