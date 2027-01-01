@@ -1,5 +1,132 @@
 # 릴리즈 노트
 
+## 2026.53.2
+
+### 앱스토어 (한국어)
+
+작던 글자를 키워 더 읽기 편해졌어요
+받아쓰기를 가로로 봐도 예시가 가려지지 않아요
+
+### App Store (Arabic)
+
+أصبحت النصوص الصغيرة أكبر وأوضح
+تبقى أمثلة الإملاء ظاهرة في الوضع الأفقي
+
+### App Store (en)
+
+Small text is now larger and easier to read
+Dictation examples stay visible in landscape
+
+### App Store (en-GB)
+
+Small text is now larger and easier to read
+Dictation examples stay visible in landscape
+
+### App Store (zh-Hans)
+
+放大了小号文字，阅读更轻松
+横屏听写时，示例不再被遮挡
+
+### App Store (zh-Hant)
+
+放大了較小的文字，閱讀更輕鬆
+橫向聽寫時，範例不再被遮住
+
+### App Store (ja)
+
+小さかった文字を大きく読みやすくしました
+横向きの聞き取りでも例が隠れなくなりました
+
+### App Store (Russian)
+
+Мелкий текст стал крупнее
+В альбомном режиме примеры диктанта видны
+
+### App Store (Spanish)
+
+El texto pequeño ahora es más grande
+En horizontal, los ejemplos ya no se tapan
+
+### App Store (German)
+
+Kleine Texte sind jetzt größer
+Diktatbeispiele auch im Querformat sichtbar
+
+### App Store (French)
+
+Les petits textes sont plus grands
+Exemples de dictée visibles en paysage
+
+### App Store (Italian)
+
+I testi piccoli ora sono più grandi
+Esempi del dettato visibili in orizzontale
+
+### App Store (pt-BR)
+
+Os textos pequenos agora estão maiores
+Exemplos do ditado visíveis na horizontal
+
+### App Store (Thai)
+
+ขยายตัวหนังสือเล็กให้อ่านง่ายขึ้น
+ตัวอย่างในการเขียนตามคำบอกไม่ถูกบังในแนวนอน
+
+### App Store (Vietnamese)
+
+Chữ nhỏ nay to và dễ đọc hơn
+Ví dụ chép nhạc không còn bị che khi xoay ngang
+
+### App Store (Czech)
+
+Malé texty jsou teď větší
+Příklady diktátu jsou vidět i na šířku
+
+### App Store (Danish)
+
+Små tekster er nu større
+Eksempler i diktat ses nu også på tværs
+
+### App Store (Greek)
+
+Τα μικρά γράμματα έγιναν μεγαλύτερα
+Τα παραδείγματα φαίνονται και οριζόντια
+
+### App Store (Finnish)
+
+Pienet tekstit ovat nyt suurempia
+Sanelun esimerkit näkyvät myös vaakasuunnassa
+
+### App Store (Indonesian)
+
+Teks kecil kini lebih besar
+Contoh dikte tetap terlihat saat layar mendatar
+
+### App Store (Norwegian Bokmål)
+
+Små tekster er nå større
+Eksempler i diktat vises også i liggende format
+
+### App Store (Dutch)
+
+Kleine teksten zijn nu groter
+Dicteervoorbeelden ook liggend zichtbaar
+
+### App Store (Polish)
+
+Małe teksty są teraz większe
+Przykłady dyktanda widać też w poziomie
+
+### App Store (Swedish)
+
+Små texter är nu större
+Exempel i diktamen syns även i liggande läge
+
+### App Store (Turkish)
+
+Küçük yazılar artık daha büyük
+Dikte örnekleri yatay ekranda da görünüyor
+
 ## 2026.53.1
 
 ### 앱스토어 (한국어)
